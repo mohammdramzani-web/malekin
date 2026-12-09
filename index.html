@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#16324f">
+<title>دفتر مالکین</title>
+<style>
+:root{
+  --bg:#eef1f4; --card:#ffffff; --ink:#14202c; --mute:#5d6b79; --line:#d9e0e6;
+  --brand:#16324f; --brand-ink:#ffffff; --accent:#f2b705; --danger:#b3261e; --plate-blue:#0b3d91;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f1720; --card:#18232f; --ink:#e8eef4; --mute:#93a2b1; --line:#2a3846; --brand:#0b1a2a; --brand-ink:#e8eef4; }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",system-ui,sans-serif;font-size:16px}
+button,input,select{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--brand);color:var(--brand-ink);padding:10px 12px 12px}
+.top{display:flex;gap:8px;align-items:center}
+.top select{flex:1;min-width:0;background:rgba(255,255,255,.12);color:var(--brand-ink);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:10px;font-weight:bold}
+.top select option{color:#000}
+.icon{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:var(--brand-ink);border-radius:10px;padding:10px 12px;cursor:pointer}
+.modes{display:flex;gap:6px;margin:10px 0 8px}
+.modes button{flex:1;padding:9px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:transparent;color:var(--brand-ink);cursor:pointer}
+.modes button.on{background:var(--accent);color:#1b1400;border-color:var(--accent);font-weight:bold}
+.searchrow{display:flex;gap:6px}
+.searchrow input{flex:1;min-width:0;border-radius:12px;border:0;padding:13px;font-size:18px;background:#fff;color:#111}
+.allchk{display:flex;align-items:center;gap:6px;font-size:13px;margin-top:8px;opacity:.9}
+main{padding:12px 12px 100px}
+.count{color:var(--mute);font-size:13px;margin:2px 4px 10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.item .name{font-size:18px;font-weight:bold;margin:10px 0 2px}
+.item .meta{color:var(--mute);font-size:14px}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:transparent;border-radius:10px;padding:9px 14px;cursor:pointer;text-decoration:none;color:var(--ink);font-size:14px}
+.btn.call{background:#1b7f4b;border-color:#1b7f4b;color:#fff}
+.btn.del{color:var(--danger)}
+.empty{text-align:center;color:var(--mute);padding:40px 16px;line-height:2}
+/* Iranian plate */
+.plate{direction:ltr;display:inline-flex;align-items:stretch;height:46px;border:2.5px solid #111;border-radius:8px;background:#fff;color:#111;overflow:hidden;font-weight:bold}
+.plate .strip{width:20px;background:var(--plate-blue);display:flex;align-items:center;justify-content:center;color:#fff;font-size:8px;line-height:1.1;text-align:center}
+.plate .num{display:flex;align-items:center;gap:7px;padding:0 10px;font-size:25px;letter-spacing:1px}
+.plate .num .l{font-size:23px}
+.plate .city{border-left:2.5px solid #111;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 9px;min-width:46px}
+.plate .city small{font-size:9px;line-height:1}
+.plate .city b{font-size:22px;line-height:1.1}
+mark{background:var(--accent);color:#000;border-radius:3px;padding:0 1px}
+.fab{position:fixed;bottom:18px;left:18px;width:62px;height:62px;border-radius:50%;border:0;background:var(--accent);color:#1b1400;font-size:34px;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer}
+/* modal */
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;z-index:20}
+.sheet.open{display:flex}
+.panel{background:var(--card);width:100%;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px 24px}
+.panel h2{margin:0 0 12px;font-size:19px}
+label{display:block;font-size:13px;color:var(--mute);margin:12px 0 5px}
+.field{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:17px}
+.plateinput{direction:ltr;display:flex;gap:6px;align-items:center;justify-content:center;margin-top:4px}
+.plateinput input,.plateinput select{text-align:center;padding:12px 4px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:20px;font-weight:bold}
+.plateinput .a{width:56px}.plateinput .b{width:70px}.plateinput .c{width:66px}.plateinput .d{width:60px}
+.plateinput .sep{font-weight:bold;color:var(--mute)}
+.hint{font-size:12px;color:var(--mute);text-align:center;margin-top:6px}
+.actions{display:flex;gap:10px;margin-top:20px}
+.actions button{flex:1;padding:14px;border-radius:12px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:16px}
+.actions .save{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);font-weight:bold}
+.listrow{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.listrow .n{flex:1}
+.tap{cursor:pointer;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.st{font-size:12px;font-weight:bold;padding:2px 9px;border-radius:20px}
+.st.in{background:#1b7f4b;color:#fff}
+.st.out{background:var(--line);color:var(--mute)}
+.vbtns{display:flex;gap:10px;margin:14px 0}
+.vbtns button{flex:1;padding:18px 8px;border-radius:14px;border:0;font-size:20px;font-weight:bold;cursor:pointer;color:#fff}
+.vbtns .vin{background:#1b7f4b}
+.vbtns .vout{background:#c0392b}
+.vbtns button:disabled{opacity:.3;cursor:default}
+.hist{margin-top:6px}
+.hrow{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.hrow span{color:var(--mute)}
+.renrow{display:flex;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.renrow input{flex:1;min-width:0;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:16px}
+.sh{font-size:12px;font-weight:bold;padding:2px 9px;border-radius:20px}
+.sh-m{background:#ffe08a;color:#4a3500}
+.sh-e{background:#ffb787;color:#4a2000}
+.sh-n{background:#2c3e6b;color:#fff}
+.hrow2{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.hrow2 .l1{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:5px}
+.hrow2 .l1 .d{color:var(--mute);margin-inline-start:auto}
+.hrow2 .l2{font-size:15px}
+.pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px;line-height:1.9;margin-top:12px}
+.presets{display:flex;gap:6px;margin-top:6px}
+.presets button,.shiftday button{flex:1;padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:14px}
+.shiftday{display:flex;gap:6px;margin-top:8px}
+.row2{display:flex;gap:10px}.row2>div{flex:1}
+#reportView{position:fixed;inset:0;background:#fff;color:#000;z-index:60;overflow:auto;display:none}
+#reportView.open{display:block}
+#reportView .rtool{position:sticky;top:0;background:#16324f;display:flex;gap:8px;padding:10px}
+#reportView .rtool button{flex:1;padding:12px;border-radius:10px;border:0;font-size:16px;cursor:pointer}
+#reportView .rtool .go{background:#f2b705;color:#1b1400;font-weight:bold}
+#reportBody{padding:14px;direction:rtl;font-size:13px}
+#reportBody h1{font-size:18px;margin:0 0 4px}
+#reportBody .sub{color:#333;line-height:1.9;margin-bottom:10px}
+#reportBody table{width:100%;border-collapse:collapse}
+#reportBody th,#reportBody td{border:1px solid #888;padding:5px 6px;text-align:right;vertical-align:top;font-size:12px}
+#reportBody th{background:#e6e9ee}
+@page{size:A4;margin:10mm}
+@media print{
+  body>*:not(#reportView){display:none!important}
+  #reportView{position:static;overflow:visible;display:block}
+  #reportView .rtool{display:none}
+  html,body{background:#fff!important}
+}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;display:none;z-index:50}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <select id="listSel" aria-label="مجموعه"></select>
+    <button class="icon" id="reportBtn" aria-label="گزارش PDF">📄</button>
+    <button class="icon" id="manageBtn" aria-label="مدیریت مجموعه‌ها">⚙</button>
+  </div>
+  <div class="modes">
+    <button id="mPlate" class="on">جستجوی پلاک</button>
+    <button id="mName">جستجوی اسم</button>
+  </div>
+  <div class="searchrow"><input id="q" inputmode="numeric" autocomplete="off" placeholder="مثلاً ۴۵"></div>
+  <label class="allchk" style="color:inherit;margin:8px 0 0"><input type="checkbox" id="allLists"> جستجو در همه مجموعه‌ها</label>
+</header>
+<main>
+  <div class="count" id="count"></div>
+  <div id="results"></div>
+</main>
+<button class="fab" id="addBtn" aria-label="افزودن مالک">+</button>
+
+<!-- add / edit -->
+<div class="sheet" id="sheetOwner"><div class="panel">
+  <h2 id="ownerTitle">مالک جدید</h2>
+  <label>اسم مالک</label>
+  <input class="field" id="fName" placeholder="نام و نام خانوادگی">
+  <label>شماره تماس</label>
+  <input class="field" id="fPhone" inputmode="tel" placeholder="۰۹۱۲..." style="direction:ltr;text-align:right">
+  <label>شماره پلاک</label>
+  <div class="plateinput">
+    <input class="a" id="p1" inputmode="numeric" maxlength="2" placeholder="۴۵">
+    <select class="b" id="p2"></select>
+    <input class="c" id="p3" inputmode="numeric" maxlength="3" placeholder="۷۸۷">
+    <span class="sep">ایران</span>
+    <input class="d" id="p4" inputmode="numeric" maxlength="2" placeholder="۸۲">
+  </div>
+  <div class="hint">دو رقم ‑ حرف ‑ سه رقم ‑ کد ایران</div>
+  <label>بلوک (اختیاری)</label>
+  <input class="field" id="fBlock" placeholder="اگر بلوک ندارد خالی بگذار">
+  <label>خیابان (اختیاری)</label>
+  <input class="field" id="fStreet" placeholder="اگر خیابان ندارد خالی بگذار">
+  <div class="row2">
+    <div><label>شماره واحد</label><input class="field" id="fUnit"></div>
+    <div><label>طبقه</label><input class="field" id="fFloor"></div>
+  </div>
+  <label>توضیحات (اختیاری)</label>
+  <input class="field" id="fNote" placeholder="توضیحات">
+  <div class="actions">
+    <button id="cancelOwner">انصراف</button>
+    <button class="save" id="saveOwner">ذخیره</button>
+  </div>
+</div></div>
+
+<!-- manage lists -->
+<div class="sheet" id="sheetLists"><div class="panel">
+  <h2>مجموعه‌ها</h2>
+  <div id="listsBox"></div>
+  <label>مجموعه جدید</label>
+  <input class="field" id="newList" placeholder="مثلاً شهرک نارنجستان">
+  <div class="actions">
+    <button id="addList" class="save">ساخت مجموعه</button>
+  </div>
+  <label style="margin-top:22px">ریست ورود و خروج</label>
+  <div class="actions" style="margin-top:6px">
+    <button id="resetAll" style="color:var(--danger)">ریست ورود و خروج همه مالکین این مجموعه</button>
+  </div>
+  <label style="margin-top:22px">پشتیبان‌گیری</label>
+  <div class="actions" style="margin-top:6px">
+    <button id="exportBtn">ذخیره پشتیبان</button>
+    <button id="importBtn">بازگردانی</button>
+  </div>
+  <input type="file" id="importFile" accept=".json,application/json" hidden>
+  <div class="actions"><button id="closeLists">بستن</button></div>
+</div></div>
+
+<!-- entry / exit -->
+<div class="sheet" id="sheetVisit"><div class="panel">
+  <div id="visitBody"></div>
+  <div class="actions"><button id="closeVisit">بستن</button></div>
+</div></div>
+
+<!-- report -->
+<div class="sheet" id="sheetReport"><div class="panel">
+  <h2>گزارش ورود و خروج (PDF)</h2>
+  <label>شیفت آماده</label>
+  <div class="presets">
+    <button data-pre="07:00,15:00">صبح</button>
+    <button data-pre="15:00,23:00">عصر</button>
+    <button data-pre="23:00,07:00">شب</button>
+  </div>
+  <label>از ساعت</label>
+  <input type="time" class="field" id="rFrom" value="23:00">
+  <label>تا ساعت</label>
+  <input type="time" class="field" id="rTo" value="07:00">
+  <div class="shiftday">
+    <button id="rPrevDay">◀ یک روز قبل‌تر</button>
+    <button id="rNextDay">یک روز بعدتر ▶</button>
+  </div>
+  <div class="pre" id="rPrev"></div>
+  <div class="actions">
+    <button id="rCancel">انصراف</button>
+    <button class="save" id="rMake">ساخت گزارش</button>
+  </div>
+</div></div>
+
+<div id="reportView">
+  <div class="rtool"><button id="rClose">بستن</button><button class="go" id="rPrint">ذخیره PDF / چاپ</button></div>
+  <div id="reportBody"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const KEY="malekin.v1";
+const LETTERS=["الف","ب","پ","ت","ث","ج","چ","د","ز","ژ","س","ش","ص","ض","ط","ظ","ع","غ","ف","ق","ک","گ","ل","م","ن","و","ه","ی"];
+const $=id=>document.getElementById(id);
+let db={lists:[{id:uid(),name:"مجموعه ۱",owners:[]}],current:null};
+let mode="plate", editingId=null;
+
+function uid(){return Math.random().toString(36).slice(2,10)}
+function load(){
+  try{const r=localStorage.getItem(KEY);if(r){db=JSON.parse(r)}}catch(e){}
+  if(!db.lists||!db.lists.length){db.lists=[{id:uid(),name:"مجموعه ۱",owners:[]}]}
+  if(!db.current||!db.lists.find(l=>l.id===db.current))db.current=db.lists[0].id;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast("ذخیره نشد!")}}
+function cur(){return db.lists.find(l=>l.id===db.current)}
+function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2200)}
+
+// digits
+const FA="۰۱۲۳۴۵۶۷۸۹", AR="٠١٢٣٤٥٦٧٨٩";
+function en(s){return String(s||"").replace(/[۰-۹]/g,d=>FA.indexOf(d)).replace(/[٠-٩]/g,d=>AR.indexOf(d))}
+function fa(s){return String(s).replace(/\d/g,d=>FA[d])}
+function normText(s){return en(s).replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/\u200c/g," ").toLowerCase().trim()}
+
+function addrLine(o){
+  const a=[];
+  if(o.street)a.push("خیابان "+o.street);
+  if(o.block)a.push("بلوک "+o.block);
+  if(o.floor)a.push("طبقه "+o.floor);
+  if(o.unit)a.push("واحد "+o.unit);
+  return a.join("، ");
+}
+function telHref(p){return "tel:"+en(p).replace(/[^0-9+]/g,"")}
+function plateStr(o){return `${o.p1} ${o.p2} ${o.p3} ${o.p4}`}
+function plateHTML(o,q){
+  const h=s=>s;
+  return `<div class="plate"><div class="strip">I.R.<br>IRAN</div>
+  <div class="num"><span>${fa(o.p1)}</span><span class="l">${o.p2}</span><span>${fa(o.p3)}</span></div>
+  <div class="city"><small>ایران</small><b>${fa(o.p4)}</b></div></div>`;
+}
+
+// search
+function scorePlate(o,tokens){
+  if(!tokens.length)return 1;
+  const segs=[o.p1,o.p2,o.p3,o.p4];
+  const all=segs.join(" ");
+  let score=0;
+  for(const t of tokens){
+    if(!all.includes(t))return -1;
+    // best: token is the beginning of a segment
+    if(segs.some(s=>s.startsWith(t)))score+=2;
+    else score+=1;
+    if(o.p1.startsWith(t))score+=3;
+  }
+  return score;
+}
+function render(){
+  const raw=$("q").value, q=normText(raw);
+  let pool=[];
+  if($("allLists").checked){db.lists.forEach(l=>l.owners.forEach(o=>pool.push({o,l})))}
+  else cur().owners.forEach(o=>pool.push({o,l:cur()}));
+  let res;
+  if(!q){res=pool.map(x=>({...x,s:0})).sort((a,b)=>a.o.name.localeCompare(b.o.name,"fa"));}
+  else if(mode==="plate"){
+    const tokens=q.split(/\s+/).filter(Boolean).map(t=>t.replace(/[^\d\u0600-\u06FF]/g,"")).filter(Boolean);
+    res=pool.map(x=>({...x,s:scorePlate(x.o,tokens)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||a.o.p1.localeCompare(b.o.p1)||a.o.p3.localeCompare(b.o.p3));
+  } else {
+    const tokens=q.split(/\s+/).filter(Boolean);
+    res=pool.map(x=>{const n=normText(x.o.name+" "+(x.o.note||"")+" "+addrLine(x.o));return {...x,s:tokens.every(t=>n.includes(t))?1:-1}}).filter(x=>x.s>0).sort((a,b)=>a.o.name.localeCompare(b.o.name,"fa"));
+  }
+  $("count").textContent=(q?"نتیجه: ":"کل مالکین: ")+fa(res.length)+($("allLists").checked?"":" — "+cur().name);
+  const box=$("results");
+  if(!res.length){
+    box.innerHTML=`<div class="empty">${pool.length?"چیزی پیدا نشد.<br>عدد یا اسم دیگری امتحان کن.":"هنوز مالکی ثبت نشده.<br>دکمه + پایین صفحه رو بزن."}</div>`;
+    return;
+  }
+  box.innerHTML=res.slice(0,200).map(({o,l})=>`
+    <div class="item">
+      ${plateHTML(o)}
+      <div class="name tap" data-visit="${o.id}" data-list="${l.id}">${esc(o.name)} <span class="st ${isInside(o)?"in":"out"}">${isInside(o)?"داخل":"بیرون"}</span></div>
+      <div class="meta">${o.phone?fa(esc(o.phone)):"بدون شماره"}${addrLine(o)?" • "+fa(esc(addrLine(o))):""}${o.note?" • "+esc(o.note):""}${$("allLists").checked?" • "+esc(l.name):""}</div>
+      <div class="row">
+        ${o.phone?`<a class="btn call" href="${telHref(o.phone)}">📞 تماس</a>`:""}
+        <button class="btn" data-edit="${o.id}" data-list="${l.id}">ویرایش</button>
+        <button class="btn del" data-del="${o.id}" data-list="${l.id}">حذف</button>
+      </div>
+    </div>`).join("");
+}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+// lists UI
+function renderSel(){
+  $("listSel").innerHTML=db.lists.map(l=>`<option value="${l.id}" ${l.id===db.current?"selected":""}>${esc(l.name)} (${fa(l.owners.length)})</option>`).join("");
+}
+function renderListsBox(){
+  $("listsBox").innerHTML=db.lists.map(l=>`
+    <div class="renrow"><input value="${esc(l.name)}" data-inp="${l.id}" aria-label="نام مجموعه">
+    <button class="btn" data-sv="${l.id}">ذخیره</button>
+    <button class="btn del" data-dl="${l.id}">حذف</button></div>`).join("");
+}
+
+// owner form
+function openOwner(o){
+  editingId=o?o.id:null;
+  $("ownerTitle").textContent=o?"ویرایش مالک":"مالک جدید";
+  $("fName").value=o?o.name:"";
+  $("fPhone").value=o?o.phone:"";
+  $("fNote").value=o?(o.note||""):"";
+  $("fBlock").value=o?(o.block||""):"";
+  $("fStreet").value=o?(o.street||""):"";
+  $("fUnit").value=o?(o.unit||""):"";
+  $("fFloor").value=o?(o.floor||""):"";
+  $("p1").value=o?o.p1:"";
+  $("p2").value=o?o.p2:"الف";
+  $("p3").value=o?o.p3:"";
+  $("p4").value=o?o.p4:"";
+  $("sheetOwner").classList.add("open");
+  setTimeout(()=>$("fName").focus(),50);
+}
+function digitsOnly(el){el.addEventListener("input",()=>{el.value=en(el.value).replace(/\D/g,"")})}
+["p1","p3","p4"].forEach(i=>digitsOnly($(i)));
+$("p1").addEventListener("input",()=>{if($("p1").value.length===2)$("p2").focus()});
+$("p2").addEventListener("change",()=>$("p3").focus());
+$("p3").addEventListener("input",()=>{if($("p3").value.length===3)$("p4").focus()});
+
+$("p2").innerHTML=LETTERS.map(l=>`<option>${l}</option>`).join("");
+
+$("saveOwner").onclick=()=>{
+  const name=$("fName").value.trim();
+  const p1=en($("p1").value),p2=$("p2").value,p3=en($("p3").value),p4=en($("p4").value);
+  if(!name){toast("اسم را وارد کن");return}
+  if(p1.length!==2||p3.length!==3||p4.length<2){toast("پلاک کامل نیست: ۲ رقم، حرف، ۳ رقم، کد ایران ۲ رقمی");return}
+  const rec={name,phone:en($("fPhone").value).trim(),note:$("fNote").value.trim(),block:$("fBlock").value.trim(),street:$("fStreet").value.trim(),unit:en($("fUnit").value).trim(),floor:en($("fFloor").value).trim(),p1,p2,p3,p4};
+  const list=cur();
+  const dup=list.owners.find(x=>x.p1===p1&&x.p2===p2&&x.p3===p3&&x.p4===p4&&x.id!==editingId);
+  if(dup&&!confirm("این پلاک قبلاً برای «"+dup.name+"» ثبت شده. باز هم ذخیره شود؟"))return;
+  if(editingId){Object.assign(list.owners.find(x=>x.id===editingId),rec)}
+  else list.owners.push({id:uid(),...rec});
+  save();renderSel();render();
+  $("sheetOwner").classList.remove("open");
+  toast("ذخیره شد");
+};
+$("cancelOwner").onclick=()=>$("sheetOwner").classList.remove("open");
+$("addBtn").onclick=()=>openOwner(null);
+
+// results actions
+$("results").addEventListener("click",e=>{
+  const t=e.target;
+  const v=t.closest("[data-visit]");
+  if(v){openVisit(v.dataset.list,v.dataset.visit);return}
+  if(t.dataset.edit){const l=db.lists.find(x=>x.id===t.dataset.list);db.current=l.id;renderSel();openOwner(l.owners.find(x=>x.id===t.dataset.edit))}
+  if(t.dataset.del){const l=db.lists.find(x=>x.id===t.dataset.list);const o=l.owners.find(x=>x.id===t.dataset.del);
+    if(confirm("«"+o.name+"» حذف شود؟")){l.owners=l.owners.filter(x=>x.id!==o.id);save();renderSel();render()}}
+});
+
+// search controls
+$("q").addEventListener("input",render);
+$("allLists").addEventListener("change",render);
+function setMode(m){
+  mode=m;$("mPlate").classList.toggle("on",m==="plate");$("mName").classList.toggle("on",m==="name");
+  $("q").value="";$("q").inputMode=m==="plate"?"numeric":"text";
+  $("q").placeholder=m==="plate"?"مثلاً ۴۵":"اسم مالک...";
+  render();$("q").focus();
+}
+$("mPlate").onclick=()=>setMode("plate");
+$("mName").onclick=()=>setMode("name");
+$("listSel").onchange=e=>{db.current=e.target.value;save();render()};
+
+// lists management
+$("manageBtn").onclick=()=>{renderListsBox();$("sheetLists").classList.add("open")};
+$("closeLists").onclick=()=>$("sheetLists").classList.remove("open");
+$("addList").onclick=()=>{
+  const n=$("newList").value.trim();if(!n){toast("اسم مجموعه را بنویس");return}
+  const l={id:uid(),name:n,owners:[]};db.lists.push(l);db.current=l.id;$("newList").value="";
+  save();renderSel();renderListsBox();render();toast("مجموعه ساخته شد");
+};
+$("listsBox").addEventListener("click",e=>{
+  const t=e.target;
+  if(t.dataset.sv){
+    const l=db.lists.find(x=>x.id===t.dataset.sv);
+    const n=t.parentNode.querySelector("input").value.trim();
+    if(!n){toast("اسم نمی‌تواند خالی باشد");return}
+    l.name=n;save();renderSel();render();toast("نام مجموعه تغییر کرد");
+  }
+  if(t.dataset.dl){
+    if(db.lists.length===1){toast("حداقل یک مجموعه باید بماند");return}
+    const l=db.lists.find(x=>x.id===t.dataset.dl);
+    if(confirm("مجموعه «"+l.name+"» با همه مالکینش حذف شود؟")){
+      db.lists=db.lists.filter(x=>x.id!==l.id);if(db.current===l.id)db.current=db.lists[0].id;
+      save();renderSel();renderListsBox();render()}
+  }
+});
+
+// backup
+$("exportBtn").onclick=()=>{
+  const blob=new Blob([JSON.stringify(db)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  const d=new Date();a.download="malekin-backup-"+d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()+".json";
+  document.body.appendChild(a);a.click();a.remove();toast("فایل پشتیبان ذخیره شد");
+};
+$("importBtn").onclick=()=>$("importFile").click();
+$("importFile").onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const d=JSON.parse(r.result);
+      if(!d.lists||!Array.isArray(d.lists))throw 0;
+      if(!confirm("اطلاعات فعلی با این پشتیبان جایگزین شود؟"))return;
+      db=d;if(!db.lists.find(l=>l.id===db.current))db.current=db.lists[0].id;
+      save();renderSel();renderListsBox();render();toast("بازگردانی شد");
+    }catch(err){toast("فایل معتبر نیست")}
+  };
+  r.readAsText(f);e.target.value="";
+};
+
+// close sheet on backdrop tap
+["sheetOwner","sheetLists","sheetReport"].forEach(id=>$(id).addEventListener("click",e=>{if(e.target.id===id)$(id).classList.remove("open")}));
+
+// entry / exit
+let visitRef=null;
+const MAXLOG=15;
+function isInside(o){const L=o.log||[];return L.length>0&&L[L.length-1].out==null}
+const LOC="fa-IR-u-ca-persian";
+function fmtDate(ts){return new Date(ts).toLocaleDateString(LOC,{weekday:"long",year:"numeric",month:"2-digit",day:"2-digit"})}
+function fmtDateLong(ts){
+  const P={};new Intl.DateTimeFormat(LOC,{weekday:"long",year:"numeric",month:"long",day:"numeric"}).formatToParts(new Date(ts)).forEach(x=>P[x.type]=x.value);
+  return P.weekday+" "+P.day+" "+P.month+" "+P.year;
+}
+function fmtTime(ts){return new Date(ts).toLocaleTimeString(LOC,{hour:"2-digit",minute:"2-digit",hourCycle:"h23"})}
+function shiftKey(ts){const h=new Date(ts).getHours();return h>=7&&h<15?"m":(h>=15&&h<23?"e":"n")}
+const SHN={m:"شیفت صبح",e:"شیفت عصر",n:"شیفت شب"};
+function shBadge(ts){const k=shiftKey(ts);return `<span class="sh sh-${k}">${SHN[k]}</span>`}
+function visitOwner(){
+  if(!visitRef)return null;
+  const l=db.lists.find(x=>x.id===visitRef.l);
+  return l?l.owners.find(x=>x.id===visitRef.o):null;
+}
+function renderVisit(){
+  const o=visitOwner();if(!o)return;
+  const inside=isInside(o);
+  const L=(o.log||[]).slice().reverse().slice(0,MAXLOG);
+  $("visitBody").innerHTML=`
+    ${plateHTML(o)}
+    <h2 style="margin:12px 0 4px">${esc(o.name)} <span class="st ${inside?"in":"out"}">${inside?"داخل":"بیرون"}</span></h2>
+    <div class="meta" style="color:var(--mute);font-size:14px;line-height:1.8">${o.phone?fa(esc(o.phone)):""}${addrLine(o)?" • "+fa(esc(addrLine(o))):""}${o.note?" • "+esc(o.note):""}</div>
+    ${o.phone?`<div style="margin-top:8px"><a class="btn call" href="${telHref(o.phone)}">📞 تماس با ${esc(o.name)}</a></div>`:""}
+    <div class="vbtns">
+      <button class="vin" id="btnIn" ${inside?"disabled":""}>ورود</button>
+      <button class="vout" id="btnOut" ${inside?"":"disabled"}>خروج</button>
+    </div>
+    <label style="display:flex;justify-content:space-between;align-items:center">
+      <span>سابقه ورود و خروج (${fa(MAXLOG)} مورد آخر)</span>
+    </label>
+    <div class="hist">${L.length?L.map(r=>`
+      <div class="hrow2">
+        <div class="l1">${shBadge(r.in)}${r.out!=null&&shiftKey(r.out)!==shiftKey(r.in)?"→ "+shBadge(r.out):""}<span class="d">${fmtDate(r.in)}</span></div>
+        <div class="l2">ورود <b>${fmtTime(r.in)}</b> — ${r.out!=null?`خروج <b>${fmtTime(r.out)}</b>`:`<span style="color:var(--mute)">هنوز داخل است</span>`}</div>
+      </div>`).join(""):`<div class="empty" style="padding:16px">هنوز ورودی ثبت نشده</div>`}</div>`;
+  $("btnIn").onclick=()=>{
+    const ob=visitOwner();if(!ob||isInside(ob))return;
+    (ob.log=ob.log||[]).push({in:Date.now(),out:null});
+    if(ob.log.length>MAXLOG)ob.log=ob.log.slice(-MAXLOG);
+    save();renderVisit();render();toast("ورود ثبت شد ✓ "+fmtTime(ob.log[ob.log.length-1].in));
+  };
+  $("btnOut").onclick=()=>{
+    const ob=visitOwner();if(!ob||!isInside(ob))return;
+    const r=ob.log[ob.log.length-1];r.out=Date.now();
+    save();renderVisit();render();toast("خروج ثبت شد ✓ "+fmtTime(r.out));
+  };
+}
+function openVisit(listId,ownerId){
+  visitRef={l:listId,o:ownerId};
+  renderVisit();
+  $("sheetVisit").classList.add("open");
+}
+$("resetAll").onclick=()=>{
+  const l=cur();
+  const n=l.owners.filter(o=>(o.log||[]).length).length;
+  if(!n){toast("سابقه‌ای برای ریست نیست");return}
+  if(!confirm("سابقه ورود و خروج همه مالکین «"+l.name+"» پاک شود؟\n("+fa(n)+" مالک دارای سابقه)"))return;
+  l.owners.forEach(o=>{o.log=[]});
+  save();render();$("sheetLists").classList.remove("open");toast("ورود و خروج همه ریست شد");
+};
+$("closeVisit").onclick=()=>{$("sheetVisit").classList.remove("open");visitRef=null};
+$("sheetVisit").addEventListener("click",e=>{if(e.target.id==="sheetVisit"){$("sheetVisit").classList.remove("open");visitRef=null}});
+
+// report
+let rOffset=0;
+function hm(v){const p=String(v||"").split(":");return [parseInt(p[0],10)||0,parseInt(p[1],10)||0]}
+function lastAt(h,m,ref){const d=new Date(ref);d.setHours(h,m,0,0);if(d.getTime()>ref.getTime())d.setDate(d.getDate()-1);return d}
+function reportWindow(){
+  const now=new Date();
+  const f=hm($("rFrom").value),t=hm($("rTo").value);
+  const end=lastAt(t[0],t[1],now);
+  const start=lastAt(f[0],f[1],end);
+  if(start.getTime()>=end.getTime())start.setDate(start.getDate()-1);
+  start.setDate(start.getDate()+rOffset);end.setDate(end.getDate()+rOffset);
+  return {start:start.getTime(),end:end.getTime()};
+}
+function updatePreview(){
+  const w=reportWindow();
+  $("rPrev").innerHTML="از <b>"+fmtDateLong(w.start)+" ساعت "+fmtTime(w.start)+"</b><br>تا <b>"+fmtDateLong(w.end)+" ساعت "+fmtTime(w.end)+"</b>";
+}
+$("reportBtn").onclick=()=>{rOffset=0;updatePreview();$("sheetReport").classList.add("open")};
+$("rCancel").onclick=()=>$("sheetReport").classList.remove("open");
+$("rFrom").addEventListener("input",updatePreview);
+$("rTo").addEventListener("input",updatePreview);
+$("rPrevDay").onclick=()=>{rOffset--;updatePreview()};
+$("rNextDay").onclick=()=>{rOffset++;updatePreview()};
+document.querySelectorAll("[data-pre]").forEach(b=>b.onclick=()=>{
+  const [a,c]=b.dataset.pre.split(",");$("rFrom").value=a;$("rTo").value=c;rOffset=0;updatePreview();
+});
+$("rMake").onclick=()=>{
+  const l=cur(),w=reportWindow(),now=Date.now(),rows=[];
+  l.owners.forEach(o=>(o.log||[]).forEach(r=>{
+    const outT=r.out==null?now:r.out;
+    if(r.in<=w.end&&outT>=w.start)rows.push({o,r});
+  }));
+  rows.sort((a,b)=>a.r.in-b.r.in);
+  const people=new Set(rows.map(x=>x.o.id)).size;
+  const tr=rows.length?rows.map((x,i)=>{
+    const o=x.o,r=x.r;
+    const out=r.out==null?"هنوز داخل":(fmtTime(r.out)+(fmtDate(r.out)!==fmtDate(r.in)?"<br>"+fmtDate(r.out):""));
+    return `<tr><td>${fa(i+1)}</td><td>${esc(o.name)}</td>
+      <td><span dir="ltr">${fa(o.p1)} ${o.p2} ${fa(o.p3)} - ${fa(o.p4)}</span></td>
+      <td>${addrLine(o)?fa(esc(addrLine(o))):"—"}</td>
+      <td>${SHN[shiftKey(r.in)]}</td>
+      <td>${fmtDate(r.in)}<br><b>${fmtTime(r.in)}</b></td>
+      <td>${out}</td></tr>`;
+  }).join(""):`<tr><td colspan="7" style="text-align:center;padding:20px">در این بازه ورود و خروجی ثبت نشده</td></tr>`;
+  $("reportBody").innerHTML=`
+    <h1>گزارش ورود و خروج — ${esc(l.name)}</h1>
+    <div class="sub">بازه: از ${fmtDateLong(w.start)} ساعت ${fmtTime(w.start)} تا ${fmtDateLong(w.end)} ساعت ${fmtTime(w.end)}<br>
+    تعداد ثبت: ${fa(rows.length)} • تعداد مالکین: ${fa(people)}<br>
+    تهیه شده: ${fmtDateLong(now)} ساعت ${fmtTime(now)}</div>
+    <table><thead><tr><th>#</th><th>نام</th><th>پلاک</th><th>آدرس</th><th>شیفت</th><th>ورود</th><th>خروج</th></tr></thead>
+    <tbody>${tr}</tbody></table>`;
+  $("sheetReport").classList.remove("open");
+  $("reportView").classList.add("open");
+  $("reportView").scrollTop=0;
+};
+$("rClose").onclick=()=>$("reportView").classList.remove("open");
+$("rPrint").onclick=()=>{toast("در صفحه باز شده Save as PDF را انتخاب کن");setTimeout(()=>window.print(),600)};
+
+load();renderSel();render();
+</script>
+</body>
+</html>
