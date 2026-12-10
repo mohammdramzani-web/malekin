@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<meta name="theme-color" content="#16324f">
+<meta name="theme-color" content="#f60100">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -11,22 +11,23 @@
 <style>
 :root{
   --bg:#eef1f4; --card:#ffffff; --ink:#14202c; --mute:#5d6b79; --line:#d9e0e6;
-  --brand:#16324f; --brand-ink:#ffffff; --accent:#f2b705; --danger:#b3261e; --plate-blue:#0b3d91;
+  --brand:#f60100; --brand-ink:#ffffff; --accent:#f2b705; --danger:#b3261e; --plate-blue:#0b3d91;
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#0f1720; --card:#18232f; --ink:#e8eef4; --mute:#93a2b1; --line:#2a3846; --brand:#0b1a2a; --brand-ink:#e8eef4; }
+  :root{ --bg:#0f1720; --card:#18232f; --ink:#e8eef4; --mute:#93a2b1; --line:#2a3846; --brand:#8a0000; --brand-ink:#e8eef4; }
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",system-ui,sans-serif;font-size:16px}
 button,input,select{font:inherit;color:inherit}
 header{position:sticky;top:0;z-index:5;background:var(--brand);color:var(--brand-ink);padding:10px 12px 12px}
 .top{display:flex;gap:8px;align-items:center}
+.logo{width:40px;height:40px;border-radius:10px;flex:none;display:block}
 .top select{flex:1;min-width:0;background:rgba(255,255,255,.12);color:var(--brand-ink);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:10px;font-weight:bold}
 .top select option{color:#000}
 .icon{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:var(--brand-ink);border-radius:10px;padding:10px 12px;cursor:pointer}
 .modes{display:flex;gap:6px;margin:10px 0 8px}
 .modes button{flex:1;padding:9px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:transparent;color:var(--brand-ink);cursor:pointer}
-.modes button.on{background:var(--accent);color:#1b1400;border-color:var(--accent);font-weight:bold}
+.modes button.on{background:#fff;color:#c20000;border-color:#fff;font-weight:bold}
 .searchrow{display:flex;gap:6px}
 .searchrow input{flex:1;min-width:0;border-radius:12px;border:0;padding:13px;font-size:18px;background:#fff;color:#111}
 .allchk{display:flex;align-items:center;gap:6px;font-size:13px;margin-top:8px;opacity:.9}
@@ -49,7 +50,7 @@ main{padding:12px 12px 100px}
 .plate .city small{font-size:9px;line-height:1}
 .plate .city b{font-size:22px;line-height:1.1}
 mark{background:var(--accent);color:#000;border-radius:3px;padding:0 1px}
-.fab{position:fixed;bottom:18px;left:18px;width:62px;height:62px;border-radius:50%;border:0;background:var(--accent);color:#1b1400;font-size:34px;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer}
+.fab{position:fixed;bottom:18px;left:18px;width:62px;height:62px;border-radius:50%;border:0;background:var(--brand);color:#fff;font-size:34px;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer}
 /* modal */
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;z-index:20}
 .sheet.open{display:flex}
@@ -96,9 +97,10 @@ label{display:block;font-size:13px;color:var(--mute);margin:12px 0 5px}
 .row2{display:flex;gap:10px}.row2>div{flex:1}
 #reportView{position:fixed;inset:0;background:#fff;color:#000;z-index:60;overflow:auto;display:none}
 #reportView.open{display:block}
-#reportView .rtool{position:sticky;top:0;background:#16324f;display:flex;gap:8px;padding:10px}
+#reportView .rtool{position:sticky;top:0;background:#f60100;display:flex;gap:8px;padding:10px}
 #reportView .rtool button{flex:1;padding:12px;border-radius:10px;border:0;font-size:16px;cursor:pointer}
-#reportView .rtool .go{background:#f2b705;color:#1b1400;font-weight:bold}
+#reportView .rtool .go{background:#fff;color:#c20000;font-weight:bold}
+#reportView .rtool #rClose{background:rgba(255,255,255,.2);color:#fff}
 #reportBody{padding:14px;direction:rtl;font-size:13px}
 #reportBody h1{font-size:18px;margin:0 0 4px}
 #reportBody .sub{color:#333;line-height:1.9;margin-bottom:10px}
@@ -113,11 +115,119 @@ label{display:block;font-size:13px;color:var(--mute);margin:12px 0 5px}
   html,body{background:#fff!important}
 }
 .toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;display:none;z-index:50}
+
+/* ===== glass theme ===== */
+:root{--hg1:#ff3b2f;--hg2:#f60100;--hg3:#c20000;--glass:rgba(255,255,255,.62);--glass-b:rgba(255,255,255,.75);--shadow:rgba(20,32,44,.10)}
+@media (prefers-color-scheme: dark){:root{--hg1:#b00000;--hg2:#8a0000;--hg3:#5e0000;--glass:rgba(255,255,255,.07);--glass-b:rgba(255,255,255,.16);--shadow:rgba(0,0,0,.35)}}
+body{background:linear-gradient(165deg,#ffe9e7 0%,#eef1f4 40%,#e4eaf2 100%) fixed;min-height:100vh}
+@media (prefers-color-scheme: dark){body{background:linear-gradient(165deg,#2a0e10 0%,#0f1720 45%,#0b121a 100%) fixed}}
+header{background:linear-gradient(135deg,var(--hg1) 0%,var(--hg2) 55%,var(--hg3) 100%);border-radius:0 0 24px 24px;box-shadow:0 8px 26px rgba(246,1,0,.35)}
+.item{background:var(--glass);border:1px solid var(--glass-b);border-radius:18px;box-shadow:0 8px 24px var(--shadow);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.panel{background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.7)}
+@media (prefers-color-scheme: dark){.panel{background:rgba(24,35,47,.88);border-color:rgba(255,255,255,.1)}}
+.sheet{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.sheet.open{animation:fadeIn .2s ease}
+.sheet.open .panel{animation:slideUp .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.searchrow input{box-shadow:0 8px 22px rgba(0,0,0,.18);transition:box-shadow .2s,transform .2s}
+.searchrow input:focus{outline:2px solid rgba(255,255,255,.9);box-shadow:0 10px 26px rgba(0,0,0,.28)}
+.field,.plateinput input,.plateinput select,.renrow input{transition:border-color .2s,box-shadow .2s}
+.field:focus,.plateinput input:focus,.plateinput select:focus,.renrow input:focus{outline:none;border-color:#f60100;box-shadow:0 0 0 3px rgba(246,1,0,.2)}
+
+/* glass buttons */
+.icon,.modes button,.presets button,.shiftday button,.btn,.actions button,.vbtns button,.fab{
+  position:relative;overflow:hidden;
+  transition:transform .14s cubic-bezier(.3,.7,.4,1),box-shadow .2s ease,background .2s ease,filter .2s;
+  -webkit-backdrop-filter:blur(10px) saturate(170%);backdrop-filter:blur(10px) saturate(170%);
+}
+.fab{position:fixed}
+.icon:active,.modes button:active,.presets button:active,.shiftday button:active,.btn:active,.actions button:active,.vbtns button:not(:disabled):active,.fab:active{transform:scale(.93)}
+.icon,.modes button{
+  background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.08));
+  border:1px solid rgba(255,255,255,.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 12px rgba(0,0,0,.18);
+}
+.modes button.on{
+  background:linear-gradient(180deg,#fff,#ffe6e4);color:#c20000;border-color:#fff;
+  box-shadow:inset 0 -2px 0 rgba(246,1,0,.12),0 6px 16px rgba(0,0,0,.2);
+}
+.btn,.presets button,.shiftday button,.actions button{
+  background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.45));
+  border:1px solid rgba(255,255,255,.8);color:var(--ink);
+  box-shadow:inset 0 1px 0 #fff,0 4px 12px var(--shadow);
+}
+@media (prefers-color-scheme: dark){
+  .btn,.presets button,.shiftday button,.actions button{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border-color:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 12px rgba(0,0,0,.35)}
+}
+.btn.del{color:var(--danger)}
+.btn.call,.actions .save,.vbtns .vin,.vbtns .vout,.fab{color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn.call,.vbtns .vin{background:linear-gradient(180deg,#34c277,#1b7f4b);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 16px rgba(27,127,75,.45)}
+.vbtns .vout{background:linear-gradient(180deg,#ee5a48,#c0392b);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 16px rgba(192,57,43,.45)}
+.actions .save,.fab{background:linear-gradient(180deg,#ff4a3d,#d40000);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 20px rgba(246,1,0,.45)}
+.fab{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px rgba(246,1,0,.55)}
+.btn.call::after,.actions .save::after,.vbtns .vin::after,.vbtns .vout::after,.fab::after,.modes button.on::after{
+  content:"";position:absolute;left:0;right:0;top:0;height:50%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0));
+}
+.vbtns button:disabled{filter:grayscale(.7) brightness(.95);box-shadow:none}
+.tap{transition:transform .12s}
+.tap:active{transform:scale(.98)}
+.rp{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.35;transform:scale(0);animation:rp .6s ease-out forwards}
+@keyframes rp{to{transform:scale(1);opacity:0}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== v4: font, tips, support, camera ===== */
+@font-face{font-family:"Sheed";src:url("sheed-semibold.otf") format("opentype");font-weight:100 600;font-display:swap}
+@font-face{font-family:"Sheed";src:url("sheed-bold.otf") format("opentype");font-weight:700;font-display:swap}
+@font-face{font-family:"Sheed";src:url("sheed-black.otf") format("opentype");font-weight:800 900;font-display:swap}
+html,body,button,input,select{font-family:"Sheed",Tahoma,"Segoe UI",system-ui,sans-serif}
+h1,h2,h3,.item .name{font-weight:900}
+b,.btn,.st,.sh,.modes button,.actions button,.vbtns button{font-weight:700}
+.modes button{font-size:13.5px;padding:9px 2px}
+.searchrow{display:flex;gap:8px}
+.camBtn{flex:none;width:54px;border-radius:12px;border:1px solid rgba(255,255,255,.5);font-size:22px;cursor:pointer;color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.08));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 12px rgba(0,0,0,.18)}
+.camBtn{position:relative;overflow:hidden;transition:transform .14s}
+.camBtn:active{transform:scale(.93)}
+.st.unk{background:#f2b705;color:#3b2c00}
+.car{display:flex;align-items:center;gap:7px;font-size:13.5px;color:var(--mute);margin-top:5px}
+.dot{width:15px;height:15px;border-radius:50%;border:1px solid rgba(0,0,0,.3);display:inline-block;flex:none}
+.hintcard{text-align:center;padding:34px 18px;background:var(--glass);border:1px solid var(--glass-b);border-radius:20px;box-shadow:0 8px 24px var(--shadow)}
+.hintcard .big{font-size:44px}
+.hintcard b{font-size:18px;font-weight:900;display:block;margin:8px 0}
+.hintcard p{color:var(--mute);line-height:2.1;margin:0;font-size:14px}
+.ctime{margin-top:6px;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;background:var(--glass)}
+.ctime label.chk{display:flex;gap:8px;align-items:center;margin:0;color:var(--ink);font-size:14px}
+.ctime input[type=checkbox]{width:20px;height:20px;accent-color:#f60100}
+.actions.col{flex-wrap:wrap}.actions.col button{flex:1 1 40%}.actions.col .save{flex:1 1 100%}
+/* tips */
+.tipov{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(10,15,25,.55);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+.tipov.open{display:flex;animation:fadeIn .25s ease}
+.tipcard{width:100%;max-width:380px;margin-top:40px;border-radius:28px;padding:0 22px 20px;background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.85);box-shadow:0 26px 70px rgba(0,0,0,.4);text-align:center;animation:pop .45s cubic-bezier(.2,1.25,.3,1)}
+@media (prefers-color-scheme: dark){.tipcard{background:rgba(24,35,47,.95);border-color:rgba(255,255,255,.12)}}
+.tipico{width:80px;height:80px;margin:-40px auto 12px;border-radius:26px;background:linear-gradient(135deg,#ff3b2f,#c20000);display:flex;align-items:center;justify-content:center;font-size:40px;box-shadow:0 14px 30px rgba(246,1,0,.5),inset 0 1px 0 rgba(255,255,255,.5)}
+.tipcard h3{font-size:21px;margin:6px 0 8px}
+.tipcard p{color:var(--mute);line-height:2.1;font-size:15px;margin:0}
+.dots{display:flex;gap:6px;justify-content:center;margin:16px 0 2px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:all .25s}
+.dots i.on{background:#f60100;width:24px;border-radius:6px}
+@keyframes pop{from{transform:scale(.8) translateY(26px);opacity:0}to{transform:none;opacity:1}}
+/* support */
+.supp{border:1px solid var(--line);border-radius:16px;padding:4px 14px;background:var(--glass)}
+.supp .r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.supp .r:last-child{border:0}
+.supp .k{color:var(--mute);font-size:13px}
+.supp a{color:var(--ink);text-decoration:none;font-weight:700;direction:ltr}
+.made{text-align:center;color:var(--mute);font-size:13px;margin-top:14px}
+.made b{color:#f60100;letter-spacing:.8px;font-weight:900}
+#reportBody th,#reportBody td{font-size:11px;padding:4px 5px}
+#reportBody h2{font-size:14px;margin:16px 0 6px}
 </style>
 </head>
 <body>
 <header>
   <div class="top">
+    <img class="logo" src="icon-192.png" alt="">
     <select id="listSel" aria-label="مجموعه"></select>
     <button class="icon" id="reportBtn" aria-label="گزارش PDF">📄</button>
     <button class="icon" id="manageBtn" aria-label="مدیریت مجموعه‌ها">⚙</button>
@@ -125,8 +235,9 @@ label{display:block;font-size:13px;color:var(--mute);margin:12px 0 5px}
   <div class="modes">
     <button id="mPlate" class="on">جستجوی پلاک</button>
     <button id="mName">جستجوی اسم</button>
+    <button id="mList">لیست مالکین</button>
   </div>
-  <div class="searchrow"><input id="q" inputmode="numeric" autocomplete="off" placeholder="مثلاً ۴۵"></div>
+  <div class="searchrow"><input id="q" inputmode="numeric" autocomplete="off" placeholder="مثلاً ۴۵"><button class="camBtn" id="camBtn" aria-label="پلاک‌خوان">📷</button><input type="file" id="camFile" accept="image/*" capture="environment" hidden></div>
   <label class="allchk" style="color:inherit;margin:8px 0 0"><input type="checkbox" id="allLists"> جستجو در همه مجموعه‌ها</label>
 </header>
 <main>
@@ -151,6 +262,10 @@ label{display:block;font-size:13px;color:var(--mute);margin:12px 0 5px}
     <input class="d" id="p4" inputmode="numeric" maxlength="2" placeholder="۸۲">
   </div>
   <div class="hint">دو رقم ‑ حرف ‑ سه رقم ‑ کد ایران</div>
+  <div class="row2">
+    <div><label>نوع خودرو (اختیاری)</label><input class="field" id="fCar" placeholder="مثلاً پراید"></div>
+    <div><label>رنگ خودرو</label><select class="field" id="fColor"></select></div>
+  </div>
   <label>بلوک (اختیاری)</label>
   <input class="field" id="fBlock" placeholder="اگر بلوک ندارد خالی بگذار">
   <label>خیابان (اختیاری)</label>
@@ -169,7 +284,8 @@ label{display:block;font-size:13px;color:var(--mute);margin:12px 0 5px}
 
 <!-- manage lists -->
 <div class="sheet" id="sheetLists"><div class="panel">
-  <h2>مجموعه‌ها</h2>
+  <h2>تنظیمات</h2>
+  <label>مجموعه‌ها</label>
   <div id="listsBox"></div>
   <label>مجموعه جدید</label>
   <input class="field" id="newList" placeholder="مثلاً شهرک نارنجستان">
@@ -186,6 +302,14 @@ label{display:block;font-size:13px;color:var(--mute);margin:12px 0 5px}
     <button id="importBtn">بازگردانی</button>
   </div>
   <input type="file" id="importFile" accept=".json,application/json" hidden>
+  <label style="margin-top:22px">راهنما</label>
+  <div class="actions" style="margin-top:6px"><button id="tipReset">نمایش دوباره راهنمای برنامه</button></div>
+  <label style="margin-top:22px">پشتیبانی</label>
+  <div class="supp">
+    <div class="r"><span class="k">تلگرام پشتیبانی</span><a href="https://t.me/Ramzanipv" target="_blank" rel="noopener">@Ramzanipv</a></div>
+    <div class="r"><span class="k">شماره تماس</span><a href="tel:09028578767">۰۹۰۲۸۵۷۸۷۶۷</a></div>
+  </div>
+  <div class="made">ساخته شده توسط استودیو <b>HERTBOM</b></div>
   <div class="actions"><button id="closeLists">بستن</button></div>
 </div></div>
 
@@ -223,6 +347,24 @@ label{display:block;font-size:13px;color:var(--mute);margin:12px 0 5px}
   <div class="rtool"><button id="rClose">بستن</button><button class="go" id="rPrint">ذخیره PDF / چاپ</button></div>
   <div id="reportBody"></div>
 </div>
+
+<!-- camera -->
+<div class="sheet" id="sheetCam"><div class="panel">
+  <h2>پلاک‌خوان <span class="st unk">آزمایشی</span></h2>
+  <img id="camImg" alt="" style="width:100%;max-height:200px;object-fit:contain;border-radius:14px;background:#000;display:none">
+  <div class="pre" id="camStat">...</div>
+  <div id="camPlate" style="margin-top:12px;text-align:center"></div>
+  <div class="actions col" id="camActs"></div>
+</div></div>
+
+<!-- tips -->
+<div class="tipov" id="tipov"><div class="tipcard">
+  <div class="tipico" id="tipIco"></div>
+  <h3 id="tipT"></h3>
+  <p id="tipP"></p>
+  <div class="dots" id="tipD"></div>
+  <div class="actions"><button id="tipSkip">رد کردن</button><button class="save" id="tipNext">بعدی</button></div>
+</div></div>
 
 <div class="toast" id="toast"></div>
 
@@ -282,30 +424,54 @@ function scorePlate(o,tokens){
   }
   return score;
 }
+const COLORS={"سفید":"#ffffff","مشکی":"#111111","نقره‌ای":"#c3c7cc","خاکستری":"#7d838a","سرمه‌ای":"#1b2a55","آبی":"#1e63d6","قرمز":"#d62828","سبز":"#2e8b57","قهوه‌ای":"#7a4a2b","زرد":"#f2c200","نارنجی":"#f28c00","بژ":"#d9c3a0","طلایی":"#c9a227","سایر":""};
+function carLine(o){
+  if(!o.car&&!o.color)return"";
+  const c=COLORS[o.color];
+  return `<div class="car">${c?`<span class="dot" style="background:${c}"></span>`:""}${esc([o.car,o.color].filter(Boolean).join(" • "))}</div>`;
+}
+const STL={in:"داخل",out:"بیرون",unk:"نامشخص"};
+function ownerState(o){const L=o.log||[];if(!L.length)return"unk";const r=L[L.length-1];return(r.in!=null&&r.out==null)?"in":"out"}
+function isInside(o){return ownerState(o)==="in"}
+function stBadge(o){const s=ownerState(o);return `<span class="st ${s}">${STL[s]}</span>`}
 function render(){
   const raw=$("q").value, q=normText(raw);
   let pool=[];
   if($("allLists").checked){db.lists.forEach(l=>l.owners.forEach(o=>pool.push({o,l})))}
   else cur().owners.forEach(o=>pool.push({o,l:cur()}));
+  const box=$("results");
   let res;
-  if(!q){res=pool.map(x=>({...x,s:0})).sort((a,b)=>a.o.name.localeCompare(b.o.name,"fa"));}
-  else if(mode==="plate"){
+  if(mode==="list"){
+    const tokens=q.split(/\s+/).filter(Boolean);
+    res=pool.filter(x=>{
+      if(!tokens.length)return true;
+      const n=normText(x.o.name+" "+(x.o.note||"")+" "+addrLine(x.o)+" "+(x.o.car||"")+" "+(x.o.color||"")+" "+plateStr(x.o)+" "+(x.o.phone||""));
+      return tokens.every(t=>n.includes(t));
+    }).map(x=>({...x,s:1})).sort((a,b)=>a.o.name.localeCompare(b.o.name,"fa"));
+  } else if(!q){
+    const c={in:0,out:0,unk:0};pool.forEach(x=>c[ownerState(x.o)]++);
+    $("count").textContent="";
+    box.innerHTML=`<div class="hintcard"><div class="big">${mode==="plate"?"🔎":"👤"}</div>
+      <b>${mode==="plate"?"چند رقم از پلاک را بزن":"اسم مالک را بنویس"}</b>
+      <p>مالکین ثبت‌شده: ${fa(pool.length)}<br>داخل: ${fa(c.in)} • بیرون: ${fa(c.out)} • نامشخص: ${fa(c.unk)}<br>برای دیدن همه، «لیست مالکین» را بزن.</p></div>`;
+    return;
+  } else if(mode==="plate"){
     const tokens=q.split(/\s+/).filter(Boolean).map(t=>t.replace(/[^\d\u0600-\u06FF]/g,"")).filter(Boolean);
     res=pool.map(x=>({...x,s:scorePlate(x.o,tokens)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||a.o.p1.localeCompare(b.o.p1)||a.o.p3.localeCompare(b.o.p3));
   } else {
     const tokens=q.split(/\s+/).filter(Boolean);
-    res=pool.map(x=>{const n=normText(x.o.name+" "+(x.o.note||"")+" "+addrLine(x.o));return {...x,s:tokens.every(t=>n.includes(t))?1:-1}}).filter(x=>x.s>0).sort((a,b)=>a.o.name.localeCompare(b.o.name,"fa"));
+    res=pool.map(x=>{const n=normText(x.o.name+" "+(x.o.note||"")+" "+addrLine(x.o)+" "+(x.o.car||"")+" "+(x.o.color||""));return {...x,s:tokens.every(t=>n.includes(t))?1:-1}}).filter(x=>x.s>0).sort((a,b)=>a.o.name.localeCompare(b.o.name,"fa"));
   }
-  $("count").textContent=(q?"نتیجه: ":"کل مالکین: ")+fa(res.length)+($("allLists").checked?"":" — "+cur().name);
-  const box=$("results");
+  $("count").textContent=(mode==="list"?"لیست مالکین: ":"نتیجه: ")+fa(res.length)+($("allLists").checked?"":" — "+cur().name);
   if(!res.length){
     box.innerHTML=`<div class="empty">${pool.length?"چیزی پیدا نشد.<br>عدد یا اسم دیگری امتحان کن.":"هنوز مالکی ثبت نشده.<br>دکمه + پایین صفحه رو بزن."}</div>`;
     return;
   }
-  box.innerHTML=res.slice(0,200).map(({o,l})=>`
+  box.innerHTML=res.slice(0,300).map(({o,l})=>`
     <div class="item">
       ${plateHTML(o)}
-      <div class="name tap" data-visit="${o.id}" data-list="${l.id}">${esc(o.name)} <span class="st ${isInside(o)?"in":"out"}">${isInside(o)?"داخل":"بیرون"}</span></div>
+      <div class="name tap" data-visit="${o.id}" data-list="${l.id}">${esc(o.name)} ${stBadge(o)}</div>
+      ${carLine(o)}
       <div class="meta">${o.phone?fa(esc(o.phone)):"بدون شماره"}${addrLine(o)?" • "+fa(esc(addrLine(o))):""}${o.note?" • "+esc(o.note):""}${$("allLists").checked?" • "+esc(l.name):""}</div>
       <div class="row">
         ${o.phone?`<a class="btn call" href="${telHref(o.phone)}">📞 تماس</a>`:""}
@@ -328,7 +494,7 @@ function renderListsBox(){
 }
 
 // owner form
-function openOwner(o){
+function openOwner(o,pre){
   editingId=o?o.id:null;
   $("ownerTitle").textContent=o?"ویرایش مالک":"مالک جدید";
   $("fName").value=o?o.name:"";
@@ -342,7 +508,11 @@ function openOwner(o){
   $("p2").value=o?o.p2:"الف";
   $("p3").value=o?o.p3:"";
   $("p4").value=o?o.p4:"";
+  $("fCar").value=o?(o.car||""):"";
+  $("fColor").value=o?(o.color||""):"";
+  if(!o&&pre){if(pre.p1)$("p1").value=pre.p1;if(pre.p2)$("p2").value=pre.p2;if(pre.p3)$("p3").value=pre.p3;if(pre.p4)$("p4").value=pre.p4}
   $("sheetOwner").classList.add("open");
+  setTimeout(()=>showTip("owner"),350);
   setTimeout(()=>$("fName").focus(),50);
 }
 function digitsOnly(el){el.addEventListener("input",()=>{el.value=en(el.value).replace(/\D/g,"")})}
@@ -352,13 +522,14 @@ $("p2").addEventListener("change",()=>$("p3").focus());
 $("p3").addEventListener("input",()=>{if($("p3").value.length===3)$("p4").focus()});
 
 $("p2").innerHTML=LETTERS.map(l=>`<option>${l}</option>`).join("");
+$("fColor").innerHTML='<option value="">انتخاب رنگ</option>'+Object.keys(COLORS).map(c=>`<option>${c}</option>`).join("");
 
 $("saveOwner").onclick=()=>{
   const name=$("fName").value.trim();
   const p1=en($("p1").value),p2=$("p2").value,p3=en($("p3").value),p4=en($("p4").value);
   if(!name){toast("اسم را وارد کن");return}
   if(p1.length!==2||p3.length!==3||p4.length<2){toast("پلاک کامل نیست: ۲ رقم، حرف، ۳ رقم، کد ایران ۲ رقمی");return}
-  const rec={name,phone:en($("fPhone").value).trim(),note:$("fNote").value.trim(),block:$("fBlock").value.trim(),street:$("fStreet").value.trim(),unit:en($("fUnit").value).trim(),floor:en($("fFloor").value).trim(),p1,p2,p3,p4};
+  const rec={name,phone:en($("fPhone").value).trim(),note:$("fNote").value.trim(),block:$("fBlock").value.trim(),street:$("fStreet").value.trim(),unit:en($("fUnit").value).trim(),floor:en($("fFloor").value).trim(),car:$("fCar").value.trim(),color:$("fColor").value,p1,p2,p3,p4};
   const list=cur();
   const dup=list.owners.find(x=>x.p1===p1&&x.p2===p2&&x.p3===p3&&x.p4===p4&&x.id!==editingId);
   if(dup&&!confirm("این پلاک قبلاً برای «"+dup.name+"» ثبت شده. باز هم ذخیره شود؟"))return;
@@ -385,17 +556,19 @@ $("results").addEventListener("click",e=>{
 $("q").addEventListener("input",render);
 $("allLists").addEventListener("change",render);
 function setMode(m){
-  mode=m;$("mPlate").classList.toggle("on",m==="plate");$("mName").classList.toggle("on",m==="name");
+  mode=m;$("mPlate").classList.toggle("on",m==="plate");$("mName").classList.toggle("on",m==="name");$("mList").classList.toggle("on",m==="list");
   $("q").value="";$("q").inputMode=m==="plate"?"numeric":"text";
-  $("q").placeholder=m==="plate"?"مثلاً ۴۵":"اسم مالک...";
-  render();$("q").focus();
+  $("q").placeholder=m==="plate"?"مثلاً ۴۵":(m==="name"?"اسم مالک...":"فیلتر لیست: اسم، پلاک، واحد...");
+  render();
+  if(m==="list")setTimeout(()=>showTip("listmode"),300);else $("q").focus();
 }
 $("mPlate").onclick=()=>setMode("plate");
 $("mName").onclick=()=>setMode("name");
+$("mList").onclick=()=>setMode("list");
 $("listSel").onchange=e=>{db.current=e.target.value;save();render()};
 
 // lists management
-$("manageBtn").onclick=()=>{renderListsBox();$("sheetLists").classList.add("open")};
+$("manageBtn").onclick=()=>{renderListsBox();$("sheetLists").classList.add("open");setTimeout(()=>showTip("settings"),350)};
 $("closeLists").onclick=()=>$("sheetLists").classList.remove("open");
 $("addList").onclick=()=>{
   const n=$("newList").value.trim();if(!n){toast("اسم مجموعه را بنویس");return}
@@ -448,7 +621,6 @@ $("importFile").onchange=e=>{
 // entry / exit
 let visitRef=null;
 const MAXLOG=15;
-function isInside(o){const L=o.log||[];return L.length>0&&L[L.length-1].out==null}
 const LOC="fa-IR-u-ca-persian";
 function fmtDate(ts){return new Date(ts).toLocaleDateString(LOC,{weekday:"long",year:"numeric",month:"2-digit",day:"2-digit"})}
 function fmtDateLong(ts){
@@ -464,43 +636,77 @@ function visitOwner(){
   const l=db.lists.find(x=>x.id===visitRef.l);
   return l?l.owners.find(x=>x.id===visitRef.o):null;
 }
+let ct={on:false,time:""};
+function nowHM(){const d=new Date();return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
+function pickTime(){if(!ct.on)return Date.now();const h=hm(ct.time);return lastAt(h[0],h[1],new Date()).getTime()}
+function resetCt(){ct={on:false,time:""}}
+function histRow(r){
+  if(r.in!=null){
+    return `<div class="hrow2">
+      <div class="l1">${shBadge(r.in)}${r.out!=null&&shiftKey(r.out)!==shiftKey(r.in)?"→ "+shBadge(r.out):""}<span class="d">${fmtDate(r.in)}</span></div>
+      <div class="l2">ورود <b>${fmtTime(r.in)}</b> — ${r.out!=null?`خروج <b>${fmtTime(r.out)}</b>`:`<span style="color:var(--mute)">هنوز داخل است</span>`}</div></div>`;
+  }
+  return `<div class="hrow2">
+    <div class="l1">${shBadge(r.out)}<span class="sh" style="background:#e9d5ff;color:#3b0764">خروج ثبت‌شده</span><span class="d">${fmtDate(r.out)}</span></div>
+    <div class="l2">خروج <b>${fmtTime(r.out)}</b> — <span style="color:var(--mute)">ورود ثبت نشده</span></div></div>`;
+}
 function renderVisit(){
   const o=visitOwner();if(!o)return;
-  const inside=isInside(o);
   const L=(o.log||[]).slice().reverse().slice(0,MAXLOG);
+  if(!ct.time)ct.time=nowHM();
   $("visitBody").innerHTML=`
     ${plateHTML(o)}
-    <h2 style="margin:12px 0 4px">${esc(o.name)} <span class="st ${inside?"in":"out"}">${inside?"داخل":"بیرون"}</span></h2>
+    <h2 style="margin:12px 0 4px">${esc(o.name)} ${stBadge(o)}</h2>
+    ${carLine(o)}
     <div class="meta" style="color:var(--mute);font-size:14px;line-height:1.8">${o.phone?fa(esc(o.phone)):""}${addrLine(o)?" • "+fa(esc(addrLine(o))):""}${o.note?" • "+esc(o.note):""}</div>
     ${o.phone?`<div style="margin-top:8px"><a class="btn call" href="${telHref(o.phone)}">📞 تماس با ${esc(o.name)}</a></div>`:""}
     <div class="vbtns">
-      <button class="vin" id="btnIn" ${inside?"disabled":""}>ورود</button>
-      <button class="vout" id="btnOut" ${inside?"":"disabled"}>خروج</button>
+      <button class="vin" id="btnIn">ورود</button>
+      <button class="vout" id="btnOut">خروج</button>
     </div>
-    <label style="display:flex;justify-content:space-between;align-items:center">
+    <div class="ctime">
+      <label class="chk"><input type="checkbox" id="ctChk" ${ct.on?"checked":""}> ثبت با ساعت دلخواه (مثلاً مالک قبل از شیفت رفته)</label>
+      <div id="ctBox" style="display:${ct.on?"block":"none"};margin-top:8px">
+        <input type="time" class="field" id="ctTime" value="${ct.time}">
+        <div class="hint" id="ctPrev"></div>
+      </div>
+    </div>
+    <label style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">
       <span>سابقه ورود و خروج (${fa(MAXLOG)} مورد آخر)</span>
     </label>
-    <div class="hist">${L.length?L.map(r=>`
-      <div class="hrow2">
-        <div class="l1">${shBadge(r.in)}${r.out!=null&&shiftKey(r.out)!==shiftKey(r.in)?"→ "+shBadge(r.out):""}<span class="d">${fmtDate(r.in)}</span></div>
-        <div class="l2">ورود <b>${fmtTime(r.in)}</b> — ${r.out!=null?`خروج <b>${fmtTime(r.out)}</b>`:`<span style="color:var(--mute)">هنوز داخل است</span>`}</div>
-      </div>`).join(""):`<div class="empty" style="padding:16px">هنوز ورودی ثبت نشده</div>`}</div>`;
+    <div class="hist">${L.length?L.map(histRow).join(""):`<div class="empty" style="padding:16px">هنوز چیزی ثبت نشده</div>`}</div>`;
+  const prev=()=>{if(ct.on){const T=pickTime();$("ctPrev").innerHTML="ثبت می‌شود: <b>"+fmtDateLong(T)+" ساعت "+fmtTime(T)+"</b>"}};
+  prev();
+  $("ctChk").onchange=e=>{ct.on=e.target.checked;$("ctBox").style.display=ct.on?"block":"none";prev()};
+  $("ctTime").oninput=e=>{ct.time=e.target.value;prev()};
   $("btnIn").onclick=()=>{
-    const ob=visitOwner();if(!ob||isInside(ob))return;
-    (ob.log=ob.log||[]).push({in:Date.now(),out:null});
+    const ob=visitOwner();if(!ob)return;
+    const T=pickTime();
+    if(ownerState(ob)==="in"&&!confirm("آخرین وضعیت «داخل» ثبت شده. ورود تازه هم ثبت شود؟"))return;
+    (ob.log=ob.log||[]).push({in:T,out:null});
     if(ob.log.length>MAXLOG)ob.log=ob.log.slice(-MAXLOG);
-    save();renderVisit();render();toast("ورود ثبت شد ✓ "+fmtTime(ob.log[ob.log.length-1].in));
+    resetCt();save();renderVisit();render();toast("ورود ثبت شد ✓ "+fmtTime(T));
   };
   $("btnOut").onclick=()=>{
-    const ob=visitOwner();if(!ob||!isInside(ob))return;
-    const r=ob.log[ob.log.length-1];r.out=Date.now();
-    save();renderVisit();render();toast("خروج ثبت شد ✓ "+fmtTime(r.out));
+    const ob=visitOwner();if(!ob)return;
+    const T=pickTime(),st=ownerState(ob);
+    if(st==="in"){
+      const r=ob.log[ob.log.length-1];
+      if(T<r.in){toast("ساعت خروج قبل از ساعت ورود است");return}
+      r.out=T;
+    }else{
+      if(st==="out"&&!confirm("آخرین وضعیت «بیرون» ثبت شده. خروج تازه هم ثبت شود؟"))return;
+      (ob.log=ob.log||[]).push({in:null,out:T});
+      if(ob.log.length>MAXLOG)ob.log=ob.log.slice(-MAXLOG);
+    }
+    resetCt();save();renderVisit();render();toast("خروج ثبت شد ✓ "+fmtTime(T));
   };
 }
 function openVisit(listId,ownerId){
   visitRef={l:listId,o:ownerId};
-  renderVisit();
+  resetCt();renderVisit();
   $("sheetVisit").classList.add("open");
+  setTimeout(()=>showTip("visit"),350);
 }
 $("resetAll").onclick=()=>{
   const l=cur();
@@ -530,7 +736,7 @@ function updatePreview(){
   const w=reportWindow();
   $("rPrev").innerHTML="از <b>"+fmtDateLong(w.start)+" ساعت "+fmtTime(w.start)+"</b><br>تا <b>"+fmtDateLong(w.end)+" ساعت "+fmtTime(w.end)+"</b>";
 }
-$("reportBtn").onclick=()=>{rOffset=0;updatePreview();$("sheetReport").classList.add("open")};
+$("reportBtn").onclick=()=>{rOffset=0;updatePreview();$("sheetReport").classList.add("open");setTimeout(()=>showTip("report"),350)};
 $("rCancel").onclick=()=>$("sheetReport").classList.remove("open");
 $("rFrom").addEventListener("input",updatePreview);
 $("rTo").addEventListener("input",updatePreview);
@@ -540,30 +746,42 @@ document.querySelectorAll("[data-pre]").forEach(b=>b.onclick=()=>{
   const [a,c]=b.dataset.pre.split(",");$("rFrom").value=a;$("rTo").value=c;rOffset=0;updatePreview();
 });
 $("rMake").onclick=()=>{
-  const l=cur(),w=reportWindow(),now=Date.now(),rows=[];
-  l.owners.forEach(o=>(o.log||[]).forEach(r=>{
-    const outT=r.out==null?now:r.out;
-    if(r.in<=w.end&&outT>=w.start)rows.push({o,r});
-  }));
-  rows.sort((a,b)=>a.r.in-b.r.in);
+  const l=cur(),w=reportWindow(),now=Date.now(),rows=[],pre=[];
+  l.owners.forEach(o=>{
+    const L=o.log||[];
+    L.forEach((r,idx)=>{
+      if(r.in==null){
+        if(r.out>=w.start&&r.out<=w.end)rows.push({o,r});
+        else if(r.out<w.start&&idx===L.length-1)pre.push({o,r});
+        return;
+      }
+      const outT=r.out==null?now:r.out;
+      if(r.in<=w.end&&outT>=w.start)rows.push({o,r});
+    });
+  });
+  const key=x=>x.r.in!=null?x.r.in:x.r.out;
+  rows.sort((a,b)=>key(a)-key(b));
+  pre.sort((a,b)=>a.r.out-b.r.out);
   const people=new Set(rows.map(x=>x.o.id)).size;
+  const plateTd=o=>`<span dir="ltr">${fa(o.p1)} ${o.p2} ${fa(o.p3)} - ${fa(o.p4)}</span>`;
+  const carTd=o=>esc([o.car,o.color].filter(Boolean).join(" - "))||"—";
+  const adTd=o=>addrLine(o)?fa(esc(addrLine(o))):"—";
   const tr=rows.length?rows.map((x,i)=>{
-    const o=x.o,r=x.r;
-    const out=r.out==null?"هنوز داخل":(fmtTime(r.out)+(fmtDate(r.out)!==fmtDate(r.in)?"<br>"+fmtDate(r.out):""));
-    return `<tr><td>${fa(i+1)}</td><td>${esc(o.name)}</td>
-      <td><span dir="ltr">${fa(o.p1)} ${o.p2} ${fa(o.p3)} - ${fa(o.p4)}</span></td>
-      <td>${addrLine(o)?fa(esc(addrLine(o))):"—"}</td>
-      <td>${SHN[shiftKey(r.in)]}</td>
-      <td>${fmtDate(r.in)}<br><b>${fmtTime(r.in)}</b></td>
-      <td>${out}</td></tr>`;
-  }).join(""):`<tr><td colspan="7" style="text-align:center;padding:20px">در این بازه ورود و خروجی ثبت نشده</td></tr>`;
+    const o=x.o,r=x.r,k=key(x);
+    const inTd=r.in!=null?fmtDate(r.in)+"<br><b>"+fmtTime(r.in)+"</b>":"—";
+    const outTd=r.out==null?"هنوز داخل":(fmtTime(r.out)+((r.in==null||fmtDate(r.out)!==fmtDate(r.in))?"<br>"+fmtDate(r.out):""));
+    return `<tr><td>${fa(i+1)}</td><td>${esc(o.name)}</td><td>${plateTd(o)}</td><td>${carTd(o)}</td><td>${adTd(o)}</td><td>${SHN[shiftKey(k)]}</td><td>${inTd}</td><td>${outTd}</td></tr>`;
+  }).join(""):`<tr><td colspan="8" style="text-align:center;padding:20px">در این بازه ورود و خروجی ثبت نشده</td></tr>`;
+  const preHtml=pre.length?`<h2>بیرون از قبل از شروع بازه (هنوز بیرون)</h2>
+    <table><thead><tr><th>#</th><th>نام</th><th>پلاک</th><th>خودرو</th><th>آدرس</th><th>زمان خروج</th></tr></thead><tbody>${
+    pre.map((x,i)=>`<tr><td>${fa(i+1)}</td><td>${esc(x.o.name)}</td><td>${plateTd(x.o)}</td><td>${carTd(x.o)}</td><td>${adTd(x.o)}</td><td>${fmtDate(x.r.out)}<br><b>${fmtTime(x.r.out)}</b></td></tr>`).join("")}</tbody></table>`:"";
   $("reportBody").innerHTML=`
     <h1>گزارش ورود و خروج — ${esc(l.name)}</h1>
     <div class="sub">بازه: از ${fmtDateLong(w.start)} ساعت ${fmtTime(w.start)} تا ${fmtDateLong(w.end)} ساعت ${fmtTime(w.end)}<br>
-    تعداد ثبت: ${fa(rows.length)} • تعداد مالکین: ${fa(people)}<br>
+    تعداد ثبت: ${fa(rows.length)} • تعداد مالکین: ${fa(people)}${pre.length?" • بیرون از قبل: "+fa(pre.length):""}<br>
     تهیه شده: ${fmtDateLong(now)} ساعت ${fmtTime(now)}</div>
-    <table><thead><tr><th>#</th><th>نام</th><th>پلاک</th><th>آدرس</th><th>شیفت</th><th>ورود</th><th>خروج</th></tr></thead>
-    <tbody>${tr}</tbody></table>`;
+    <table><thead><tr><th>#</th><th>نام</th><th>پلاک</th><th>خودرو</th><th>آدرس</th><th>شیفت</th><th>ورود</th><th>خروج</th></tr></thead>
+    <tbody>${tr}</tbody></table>${preHtml}`;
   $("sheetReport").classList.remove("open");
   $("reportView").classList.add("open");
   $("reportView").scrollTop=0;
@@ -571,7 +789,138 @@ $("rMake").onclick=()=>{
 $("rClose").onclick=()=>$("reportView").classList.remove("open");
 $("rPrint").onclick=()=>{toast("در صفحه باز شده Save as PDF را انتخاب کن");setTimeout(()=>window.print(),600)};
 
+// button ripple
+document.addEventListener("pointerdown",e=>{
+  const b=e.target.closest("button,a.btn");
+  if(!b||b.disabled||!b.matches(".icon,.camBtn,.modes button,.presets button,.shiftday button,.btn,.actions button,.vbtns button,.fab"))return;
+  const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2;
+  const sp=document.createElement("span");sp.className="rp";
+  sp.style.cssText="width:"+d+"px;height:"+d+"px;left:"+(e.clientX-r.left-d/2)+"px;top:"+(e.clientY-r.top-d/2)+"px";
+  b.appendChild(sp);setTimeout(()=>sp.remove(),650);
+  if(navigator.vibrate)try{navigator.vibrate(8)}catch(_){}
+},{passive:true});
+
+// ---------- tips ----------
+const TIPS_KEY="malekin.tips";
+let seen={};try{seen=JSON.parse(localStorage.getItem(TIPS_KEY)||"{}")}catch(e){}
+const TIPS={
+  welcome:[
+    {i:"👋",t:"خوش آمدی به دفتر مالکین",p:"این دفتر دیجیتال حراست توست. مالکین را ثبت کن، با پلاک یا اسم پیدایشان کن و ورود و خروجشان را بنویس. چند پیام کوتاه راهنما را ببین."},
+    {i:"🔎",t:"جستجوی پلاک و اسم",p:"بالای صفحه «جستجوی پلاک» را انتخاب کن و فقط چند رقم بزن، مثلاً ۴۵. پلاک‌های نزدیک نشان داده می‌شوند. برای پیدا کردن با اسم، «جستجوی اسم» را بزن."},
+    {i:"📋",t:"لیست مالکین",p:"با دکمه «لیست مالکین» همه ثبت‌شده‌ها را یک‌جا می‌بینی. برای افزودن مالک جدید، دکمه قرمز + پایین صفحه را بزن."},
+    {i:"🚪",t:"ثبت ورود و خروج",p:"روی اسم هر مالک بزن تا ورود یا خروجش را با ساعت دقیق ثبت کنی. شیفت صبح، عصر یا شب هم خودکار نوشته می‌شود."},
+    {i:"📄",t:"گزارش و پشتیبان",p:"با دکمه 📄 گزارش PDF شیفتت را بگیر، و با ⚙ از اطلاعات پشتیبان بگیر تا هیچ‌وقت از بین نروند. موفق باشی!"}
+  ],
+  owner:[{i:"➕",t:"ثبت مالک",p:"اسم، تلفن و پلاک را وارد کن. نوع و رنگ خودرو، بلوک، خیابان، واحد و طبقه اختیاری‌اند و اگر نداری خالی بگذار. پلاک را به‌ترتیب بزن: ۲ رقم، حرف، ۳ رقم، کد ایران."}],
+  visit:[{i:"🚪",t:"ورود و خروج",p:"ورود یا خروج را با یک لمس ثبت کن؛ هر دو دکمه همیشه فعال‌اند. اگر مالکی قبل از شیفت تو رفته (مثلاً ساعت ۲۱)، «ثبت با ساعت دلخواه» را روشن کن و همان ساعت را بزن تا در گزارش بیاید."}],
+  report:[{i:"📄",t:"گزارش PDF",p:"ساعت شروع و پایان شیفت را بزن یا یکی از دکمه‌های صبح، عصر و شب را انتخاب کن. بازه را چک کن و «ساخت گزارش» را بزن. بعد «ذخیره PDF» و در صفحه چاپ گزینه Save as PDF را انتخاب کن."}],
+  settings:[{i:"⚙",t:"تنظیمات",p:"اینجا مجموعه می‌سازی، اسمش را عوض می‌کنی، ورود و خروج را ریست می‌کنی و پشتیبان می‌گیری. پایین صفحه هم راه ارتباط با پشتیبانی هست."}],
+  listmode:[{i:"📋",t:"لیست مالکین",p:"همه مالکین این مجموعه اینجاست. کادر بالا فقط لیست را فیلتر می‌کند. روی اسم هر مالک بزن تا ورود و خروجش را ثبت کنی."}],
+  camera:[{i:"📷",t:"پلاک‌خوان (آزمایشی)",p:"از پلاک خودرو عکس بگیر؛ برنامه می‌خواندش و اگر مالکش ثبت باشد نشانش می‌دهد. خواندن همیشه دقیق نیست و بار اول به اینترنت نیاز دارد. نتیجه را قبل از ثبت چک کن."}]
+};
+let tipQ=null,tipI=0,tipId=null,tipCb=null;
+function showTip(id,cb){
+  if(seen[id]||!TIPS[id]||$("tipov").classList.contains("open")){if(cb)cb();return}
+  tipId=id;tipQ=TIPS[id];tipI=0;tipCb=cb||null;drawTip();$("tipov").classList.add("open");
+}
+function drawTip(){
+  const t=tipQ[tipI],last=tipI===tipQ.length-1;
+  $("tipIco").textContent=t.i;$("tipT").textContent=t.t;$("tipP").textContent=t.p;
+  $("tipD").innerHTML=tipQ.length>1?tipQ.map((_,i)=>`<i class="${i===tipI?"on":""}"></i>`).join(""):"";
+  $("tipNext").textContent=last?(tipId==="welcome"?"شروع":"فهمیدم"):"بعدی";
+  $("tipSkip").style.display=last?"none":"";
+}
+function closeTip(){
+  seen[tipId]=1;try{localStorage.setItem(TIPS_KEY,JSON.stringify(seen))}catch(e){}
+  $("tipov").classList.remove("open");
+  const cb=tipCb;tipCb=null;if(cb)cb();
+}
+$("tipNext").onclick=()=>{if(tipI<tipQ.length-1){tipI++;drawTip()}else closeTip()};
+$("tipSkip").onclick=closeTip;
+$("tipReset").onclick=()=>{seen={};try{localStorage.removeItem(TIPS_KEY)}catch(e){};$("sheetLists").classList.remove("open");setTimeout(()=>showTip("welcome"),250)};
+
+// ---------- camera plate reader (experimental) ----------
+function normLetter(c){
+  if(c==="ا"||c==="آ")return"الف";
+  if(c==="ي"||c==="ى")return"ی";
+  if(c==="ك")return"ک";
+  return LETTERS.includes(c)?c:null;
+}
+function parsePlate(txt){
+  const t=en(txt).replace(/الف/g,"ا");
+  let m=t.match(/(\d{2})\s*([\u0600-\u06FF])\s*(\d{3})\D{0,6}?(\d{2})/);
+  if(m){const L=normLetter(m[2]);return{p1:m[1],p2:L||"",p3:m[3],p4:m[4]}}
+  const D=(t.match(/\d/g)||[]).join("");
+  const res={p1:"",p2:"",p3:"",p4:""};
+  if(D.length>=2)res.p1=D.slice(0,2);
+  if(D.length>=5)res.p3=D.slice(2,5);
+  if(D.length>=7)res.p4=D.slice(5,7);
+  for(const c of t){const L=normLetter(c);if(L){res.p2=L;break}}
+  return res;
+}
+function findOwnerByPlate(p){
+  for(const l of db.lists){const o=l.owners.find(x=>x.p1===p.p1&&x.p2===p.p2&&x.p3===p.p3&&x.p4===p.p4);if(o)return{o,l}}
+  return null;
+}
+async function loadTess(){
+  if(window.Tesseract)return window.Tesseract;
+  await new Promise((res,rej)=>{
+    const sc=document.createElement("script");
+    sc.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+    sc.onload=res;sc.onerror=()=>rej(new Error("load"));
+    document.head.appendChild(sc);
+    setTimeout(()=>rej(new Error("timeout")),20000);
+  });
+  return window.Tesseract;
+}
+async function prepImage(file){
+  const bmp=await createImageBitmap(file);
+  const sc=Math.min(1,1400/Math.max(bmp.width,bmp.height));
+  const cv=document.createElement("canvas");cv.width=Math.round(bmp.width*sc);cv.height=Math.round(bmp.height*sc);
+  const cx=cv.getContext("2d");cx.drawImage(bmp,0,0,cv.width,cv.height);
+  const im=cx.getImageData(0,0,cv.width,cv.height),d=im.data;let lo=255,hi=0;
+  for(let i=0;i<d.length;i+=4){const g=(d[i]*.3+d[i+1]*.59+d[i+2]*.11);d[i]=d[i+1]=d[i+2]=g;if(g<lo)lo=g;if(g>hi)hi=g}
+  const k=255/Math.max(1,hi-lo);
+  for(let i=0;i<d.length;i+=4){const v=(d[i]-lo)*k;d[i]=d[i+1]=d[i+2]=v}
+  cx.putImageData(im,0,0);return cv;
+}
+let camRun=0;
+async function startCam(file){
+  const run=++camRun;
+  $("camImg").src=URL.createObjectURL(file);$("camImg").style.display="block";
+  $("camStat").textContent="در حال خواندن پلاک… (بار اول کمی طول می‌کشد)";
+  $("camPlate").innerHTML="";$("camActs").innerHTML="";
+  $("sheetCam").classList.add("open");
+  let plate={p1:"",p2:"",p3:"",p4:""},msg="";
+  try{
+    const T=await loadTess();
+    const cv=await prepImage(file);
+    const r=await Promise.race([T.recognize(cv,"fas+eng"),new Promise((_,rej)=>setTimeout(()=>rej(new Error("slow")),90000))]);
+    plate=parsePlate(r.data.text||"");
+  }catch(err){
+    msg=navigator.onLine?"خواندن خودکار انجام نشد. پلاک را دستی وارد کن.":"برای خواندن خودکار، اینترنت لازم است. پلاک را دستی وارد کن.";
+  }
+  if(run!==camRun)return;
+  const full=plate.p1&&plate.p2&&plate.p3&&plate.p4;
+  const found=full?findOwnerByPlate(plate):null;
+  if(full){
+    $("camStat").textContent=found?"این پلاک در لیست هست:":"پلاک خوانده شد، مالکی با این پلاک ثبت نشده. اگر اشتباه است در فرم اصلاحش کن.";
+    $("camPlate").innerHTML=plateHTML(plate)+(found?`<div style="margin-top:10px;font-weight:700">${esc(found.o.name)} ${stBadge(found.o)}</div>`:"");
+  }else{
+    $("camStat").textContent=msg||"پلاک کامل خوانده نشد. هر چه خوانده شد در فرم آمده، بقیه را خودت پر کن.";
+  }
+  $("camActs").innerHTML=(found?`<button class="save" id="camOpen">باز کردن «${esc(found.o.name)}»</button>`:`<button class="save" id="camNew">ثبت مالک با این پلاک</button>`)+`<button id="camRetry">عکس دوباره</button><button id="camClose">بستن</button>`;
+  if(found)$("camOpen").onclick=()=>{$("sheetCam").classList.remove("open");openVisit(found.l.id,found.o.id)};
+  else $("camNew").onclick=()=>{$("sheetCam").classList.remove("open");openOwner(null,plate)};
+  $("camRetry").onclick=()=>{$("sheetCam").classList.remove("open");$("camFile").click()};
+  $("camClose").onclick=()=>$("sheetCam").classList.remove("open");
+}
+$("camBtn").onclick=()=>showTip("camera",()=>$("camFile").click());
+$("camFile").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)startCam(f)};
+$("sheetCam").addEventListener("click",e=>{if(e.target.id==="sheetCam")$("sheetCam").classList.remove("open")});
+
 load();renderSel();render();
+setTimeout(()=>showTip("welcome"),500);
 if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
 </script>
 </body>
