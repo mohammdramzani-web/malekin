@@ -236,13 +236,94 @@ b,.btn,.st,.sh,.modes button,.actions button,.vbtns button{font-weight:700}
 .fzmain{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
 .fzmain span{display:flex;align-items:center;justify-content:center;border:1px solid #252b34;font-size:22px;font-weight:900}
 .guestitem{border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}
+
+/* ===== v6 ===== */
+.modes{gap:5px}
+.modes button{font-size:12.5px;line-height:1.35;padding:6px 3px;min-height:46px;display:flex;align-items:center;justify-content:center;text-align:center}
+.swbtn{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:12px;color:#fff;text-align:start;cursor:pointer;font-weight:800;font-size:15px;
+  background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 12px rgba(0,0,0,.18);transition:transform .14s}
+.swbtn:active{transform:scale(.97)}
+.swn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.swc{font-size:12px;opacity:.85;flex:none}
+.swar{font-size:13px;opacity:.9;flex:none}
+.sav{width:34px;height:34px;border-radius:10px;object-fit:cover;flex:none;display:grid;place-items:center;font-weight:900;background:rgba(255,255,255,.25);color:#fff}
+.sav.lg,.sav.hv{width:46px;height:46px;border-radius:13px;font-size:20px;background:var(--line);color:var(--ink)}
+.hero{display:flex;align-items:center;gap:10px;margin:6px 0 12px}
+.hero b{font-size:17px;font-weight:900}
+.hero small{margin-inline-start:auto;color:var(--mute);text-align:end}
+.swrow{width:100%;display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--glass);margin-bottom:8px;cursor:pointer;text-align:start;color:var(--ink)}
+.swrow.cur{border-color:#f60100;box-shadow:0 0 0 2px rgba(246,1,0,.15)}
+.swrow .swn{font-weight:800;font-size:16px}
+.swrow small{color:var(--mute);flex:none}
+.swrow b{color:#f60100;flex:none}
+.renrow .btn{padding:8px 10px;font-size:13px}
+.renrow.cur{background:rgba(246,1,0,.07);border-radius:12px;padding-inline:6px}
+.lavbtn{position:relative;flex:none;border:0;background:none;padding:0;cursor:pointer}
+.lavbtn::after{content:"📷";position:absolute;bottom:-5px;left:-5px;font-size:11px;background:#fff;border-radius:50%;padding:2px;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.chk2{display:flex;align-items:center;gap:10px;margin:0;padding:10px 4px;border-bottom:1px solid var(--line);color:var(--ink);font-size:15px}
+.chk2 input{width:20px;height:20px;accent-color:#f60100;flex:none}
+.chk2 span{flex:1}
+.chk2 small{color:var(--mute)}
+.chk2 .sav{background:var(--line);color:var(--ink)}
+/* security */
+.secbox{border:1px solid var(--line);border-radius:16px;padding:2px 14px;background:var(--glass)}
+.secrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.secrow:last-child{border:0}
+.secrow b{display:block;font-size:15px}
+.secrow small{color:var(--mute);font-size:12px;line-height:1.7}
+.sw{position:relative;display:inline-block;width:52px;height:30px;margin:0;flex:none}
+.sw input{opacity:0;width:0;height:0;position:absolute}
+.sw span{position:absolute;inset:0;background:#c9d1d9;border-radius:30px;transition:.2s;cursor:pointer}
+.sw span::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:.2s}
+.sw input:checked+span{background:linear-gradient(180deg,#34c277,#1b7f4b)}
+.sw input:checked+span::after{right:25px}
+.sw input:disabled+span{opacity:.45;cursor:default}
+/* lock screen */
+.lockov{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:18px;overflow:auto;color:#fff;
+  background:radial-gradient(120% 90% at 50% 0%,#ff3b2f 0%,#d40000 45%,#5e0000 100%)}
+.lockov.open{display:flex;animation:fadeIn .25s ease}
+.lockbox{width:100%;max-width:340px;text-align:center}
+.lockLogo{width:64px;height:64px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.35);margin-bottom:8px}
+.lockbox h2{margin:6px 0 4px;font-size:20px}
+.lockbox p{min-height:22px;margin:0 0 12px;font-size:13.5px;opacity:.9}
+.pdots{display:flex;justify-content:center;gap:16px;margin:4px 0 24px}
+.pdots i{width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,.85);transition:transform .15s,background .15s}
+.pdots i.f{background:#fff;transform:scale(1.15)}
+.pdots.shake{animation:shk .4s}
+@keyframes shk{20%{transform:translateX(-12px)}40%{transform:translateX(10px)}60%{transform:translateX(-8px)}80%{transform:translateX(6px)}}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 18px;direction:ltr;justify-items:center;max-width:300px;margin:0 auto}
+.pad button{width:74px;height:74px;border-radius:50%;border:1px solid rgba(255,255,255,.45);color:#fff;font-size:30px;font-weight:700;cursor:pointer;padding:0;display:grid;place-items:center;
+  background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.55),rgba(255,255,255,.16) 55%,rgba(255,255,255,.06));
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -8px 16px rgba(0,0,0,.14),0 10px 22px rgba(0,0,0,.28);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .12s,background .12s}
+.pad button:active{transform:scale(.9);background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.8),rgba(255,255,255,.3) 60%,rgba(255,255,255,.12))}
+.pad .aux{background:transparent;border-color:transparent;box-shadow:none;font-size:26px;-webkit-backdrop-filter:none;backdrop-filter:none}
+.lockcancel{margin-top:20px;background:none;border:0;color:#fff;opacity:.9;font-size:15px;cursor:pointer;padding:10px 22px}
+@media (max-height:640px){.pad button{width:62px;height:62px;font-size:26px}.pad{gap:10px 16px}.pdots{margin-bottom:14px}}
+/* non-owner page */
+.gpage{position:fixed;inset:0;z-index:15;display:none;overflow:auto;background:linear-gradient(165deg,#ffe9e7 0%,#eef1f4 40%,#e4eaf2 100%)}
+@media (prefers-color-scheme: dark){.gpage{background:linear-gradient(165deg,#2a0e10 0%,#0f1720 45%,#0b121a 100%)}}
+.gpage.open{display:block;animation:fadeIn .2s ease}
+.gtitle{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
+.gtitle .t1{font-weight:900;font-size:16px}
+.gtitle .t2{font-size:12px;opacity:.92;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gmodes{margin-bottom:10px}
+.gmodes button,.gmodes button.on{color:#000}
+.gmodes button{background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.66));border-color:rgba(255,255,255,.9);font-weight:700;font-size:15px}
+.gmodes button.on{background:#fff;font-weight:900;box-shadow:inset 0 -3px 0 var(--accent),0 6px 16px rgba(0,0,0,.2)}
+.gpage main{padding-bottom:110px}
+#gList .vbtns button{padding:12px 8px;font-size:17px}
+.gplate{display:inline-block;direction:ltr;padding:8px 14px;border:2.5px solid #111;border-radius:8px;background:#fff;color:#111;font-weight:800;font-size:20px}
+.gth{width:96px;height:72px;object-fit:cover;border-radius:10px}
+.rfoot{margin-top:22px;padding-top:10px;border-top:1px solid #888;text-align:center;font-size:12px;color:#222}
 </style>
 </head>
 <body>
 <header>
   <div class="top">
     <img class="logo" src="icon-192.png" alt="">
-    <select id="listSel" aria-label="مجموعه"></select>
+    <button class="swbtn" id="swBtn" aria-label="تغییر مجموعه"></button>
     <button class="icon" id="reportBtn" aria-label="گزارش PDF">📄</button>
     <button class="icon" id="manageBtn" aria-label="مدیریت مجموعه‌ها">⚙</button>
   </div>
@@ -250,12 +331,13 @@ b,.btn,.st,.sh,.modes button,.actions button,.vbtns button{font-weight:700}
     <button id="mPlate" class="on">جستجوی پلاک</button>
     <button id="mName">جستجوی اسم</button>
     <button id="mList">لیست مالکین</button>
+    <button id="mGuest">ورود و خروج غیرمالکین</button>
   </div>
   <div class="searchrow"><input id="q" inputmode="numeric" autocomplete="off" placeholder="مثلاً ۴۵"><button class="camBtn" id="camBtn" aria-label="پلاک‌خوان">📷</button><input type="file" id="camFile" accept="image/*" capture="environment" hidden></div>
   <label class="allchk" style="color:inherit;margin:8px 0 0"><input type="checkbox" id="allLists"> جستجو در همه مجموعه‌ها</label>
 </header>
 <main>
-  <div id="collectionHero"></div><div class="extra-actions"><button id="guestBtn">🚗 ورود و خروج غیرمالکین</button><button id="profileQuick">👤 پروفایل نگهبان</button></div>
+  <div id="collectionHero"></div>
   <div class="statuscards" id="statusCards">
     <button class="statuscard out" data-status="out"><b>بیرون</b><strong id="statusOut">۰</strong></button>
     <button class="statuscard in" data-status="in"><b>داخل</b><strong id="statusIn">۰</strong></button>
@@ -307,12 +389,26 @@ b,.btn,.st,.sh,.modes button,.actions button,.vbtns button{font-weight:700}
 <!-- manage lists -->
 <div class="sheet" id="sheetLists"><div class="panel">
   <h2>تنظیمات</h2>
-  <label>پروفایل نگهبان</label><div class="actions"><button id="profileSettings">ویرایش پروفایل</button></div><label>عکس مجموعه فعلی</label><input class="field" id="listPhotoFile" type="file" accept="image/*"><img id="listPhotoPreview" class="photo-preview" style="display:none"><label>مجموعه‌ها</label>
+  <label>مجموعه‌ها (برای عوض کردن عکس، روی عکس بزن)</label>
   <div id="listsBox"></div>
+  <input type="file" id="listPhotoFile" accept="image/*" hidden>
   <label>مجموعه جدید</label>
   <input class="field" id="newList" placeholder="مثلاً شهرک نارنجستان">
   <div class="actions">
     <button id="addList" class="save">ساخت مجموعه</button>
+  </div>
+  <label style="margin-top:22px">اشتراک مالکین</label>
+  <div class="actions" style="margin-top:6px">
+    <button id="shareBtn">اشتراک مالکین</button>
+    <button id="restoreBtn">بازیابی مالکین</button>
+  </div>
+  <input type="file" id="restoreFile" accept=".json,.txt,application/json,text/plain" hidden>
+  <label style="margin-top:22px">پروفایل نگهبان</label>
+  <div class="actions" style="margin-top:6px"><button id="profileSettings">ویرایش پروفایل</button></div>
+  <label style="margin-top:22px">امنیت</label>
+  <div class="secbox">
+    <div class="secrow"><div><b>رمز پین</b><small>قفل ۴ رقمی برای ورود به برنامه</small></div><label class="sw"><input type="checkbox" id="pinToggle"><span></span></label></div>
+    <div class="secrow"><div><b>اثر انگشت</b><small id="fpNote">باز کردن سریع برنامه با اثر انگشت</small></div><label class="sw"><input type="checkbox" id="fpToggle"><span></span></label></div>
   </div>
   <label style="margin-top:22px">ریست ورود و خروج</label>
   <div class="actions" style="margin-top:6px">
@@ -386,13 +482,88 @@ b,.btn,.st,.sh,.modes button,.actions button,.vbtns button{font-weight:700}
 <label>شماره تلفن *</label><input class="field" id="guardPhone" inputmode="tel">
 <label>کد معرف بی‌سیم نگهبان *</label><input class="field" id="guardCall" placeholder="مثلاً آرش ۹">
 <div class="actions"><button id="profileSkip">رد کردن عکس</button><button class="save" id="profileSave">ذخیره پروفایل</button></div></div></div>
-<div class="sheet" id="guestSheet"><div class="panel"><h2>ورود و خروج غیرمالکین</h2>
-<div class="modes"><button id="guestTabVisitor" class="on">مهمان</button><button id="guestTabService">خدمات</button></div>
-<label>شماره پلاک *</label><input class="field" id="guestPlate">
-<label id="guestDestLabel">مهمان به منزل چه کسی می‌رود؟ *</label><input class="field" id="guestDest">
-<div id="serviceFields" style="display:none"><label>نوع خدمات</label><input class="field" id="guestService"><label>شرح بار</label><input class="field" id="guestCargo"><label>عکس محموله اختیاری</label><input class="field" id="guestCargoFile" type="file" accept="image/*" capture="environment"></div>
-<label>عکس خودرو اختیاری</label><input class="field" id="guestCarFile" type="file" accept="image/*" capture="environment">
-<div class="actions"><button id="guestCancel">بستن</button><button class="save" id="guestSave">ثبت مشخصات</button></div><div id="guestRecords"></div></div></div>
+<!-- switch collection -->
+<div class="sheet" id="sheetSwitch"><div class="panel">
+  <h2>انتخاب مجموعه</h2>
+  <div id="swList"></div>
+  <div class="hint">ساخت مجموعه جدید از ⚙ تنظیمات انجام می‌شود.</div>
+  <div class="actions"><button id="closeSwitch">بستن</button></div>
+</div></div>
+
+<!-- share owners -->
+<div class="sheet" id="sheetShare"><div class="panel">
+  <h2>اشتراک مالکین</h2>
+  <div class="hint" style="text-align:start;margin:0 0 8px">مجموعه‌هایی را که می‌خواهی بفرستی انتخاب کن.</div>
+  <div id="shareList"></div>
+  <div class="actions"><button id="shareCancel">انصراف</button><button class="save" id="shareGo">آماده‌سازی و ارسال</button></div>
+</div></div>
+
+<!-- non-owner page -->
+<div id="guestPage" class="gpage">
+  <header>
+    <div class="top">
+      <button class="icon" id="gBack" aria-label="بازگشت">بازگشت ›</button>
+      <div class="gtitle" id="gTitle"></div>
+    </div>
+    <div class="modes gmodes"><button id="gtVisitor" class="on">مهمان</button><button id="gtService">خدمات</button></div>
+    <div class="searchrow"><input id="gq" inputmode="search" autocomplete="off" placeholder="جستجوی پلاک یا مقصد..."></div>
+  </header>
+  <main>
+    <div class="statuscards" id="gStatus">
+      <button class="statuscard out" data-gs="out"><b>بیرون</b><strong id="gStOut">۰</strong></button>
+      <button class="statuscard in" data-gs="in"><b>داخل</b><strong id="gStIn">۰</strong></button>
+      <button class="statuscard unk" data-gs="unk"><b>نامشخص</b><strong id="gStUnk">۰</strong></button>
+    </div>
+    <div class="count" id="gCount"></div>
+    <div id="gList"></div>
+  </main>
+  <button class="fab" id="gAdd" aria-label="ثبت خودرو">+</button>
+</div>
+
+<!-- non-owner registration -->
+<div class="sheet" id="sheetGuest"><div class="panel">
+  <h2 id="gFormTitle">ثبت مهمان جدید</h2>
+  <label>نوع پلاک</label><select class="field" id="gPlateType"><option value="normal">پلاک عادی</option><option value="free">پلاک منطقه آزاد</option></select>
+  <div id="gNormalPlate"><label>شماره پلاک</label>
+    <div class="plateinput">
+      <input class="a" id="gp1" inputmode="numeric" maxlength="2" placeholder="۴۵">
+      <select class="b" id="gp2"></select>
+      <input class="c" id="gp3" inputmode="numeric" maxlength="3" placeholder="۷۸۷">
+      <span class="sep">ایران</span>
+      <input class="d" id="gp4" inputmode="numeric" maxlength="2" placeholder="۸۲">
+    </div>
+    <div class="hint">دو رقم ‑ حرف ‑ سه رقم ‑ کد ایران</div></div>
+  <div id="gFreePlate" style="display:none"><label>شماره پلاک منطقه آزاد</label>
+    <div class="row2"><input class="field" id="gfzTop" placeholder="شماره ردیف بالا"><input class="field" id="gfzSide" placeholder="کد سمت راست"></div>
+    <div class="row2"><input class="field" id="gfzBottom" placeholder="شماره ردیف پایین"><input class="field" id="gfzRegion" placeholder="نام منطقه آزاد"></div>
+    <div id="gfzPreview"></div></div>
+  <label id="gDestLabel">مهمان به منزل چه کسی می‌رود؟ *</label><input class="field" id="gDest">
+  <div id="gServiceFields" style="display:none">
+    <label>نوع خدمات</label><input class="field" id="gService">
+    <label>شرح بار</label><input class="field" id="gCargo">
+    <label>عکس محموله (اختیاری)</label><input class="field" id="gCargoFile" type="file" accept="image/*" capture="environment">
+  </div>
+  <label>عکس خودرو (اختیاری)</label><input class="field" id="gCarFile" type="file" accept="image/*" capture="environment">
+  <div class="ctime" style="margin-top:14px"><label class="chk"><input type="checkbox" id="gLogIn" checked> ثبت ورود همین حالا</label></div>
+  <div class="actions"><button id="gCancel">انصراف</button><button class="save" id="gSave">ثبت مشخصات</button></div>
+</div></div>
+
+<!-- lock screen -->
+<div class="lockov" id="lockov" aria-modal="true" role="dialog"><div class="lockbox">
+  <img class="lockLogo" src="icon-192.png" alt="">
+  <h2 id="lockT"></h2>
+  <p id="lockS"></p>
+  <div class="pdots" id="pdots"><i></i><i></i><i></i><i></i></div>
+  <div class="pad" id="pad">
+    <button data-k="1">۱</button><button data-k="2">۲</button><button data-k="3">۳</button>
+    <button data-k="4">۴</button><button data-k="5">۵</button><button data-k="6">۶</button>
+    <button data-k="7">۷</button><button data-k="8">۸</button><button data-k="9">۹</button>
+    <button class="aux" id="padFp" aria-label="اثر انگشت"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 4a7 7 0 0 0-7 7v2"/><path d="M12 7.5a3.5 3.5 0 0 0-3.5 3.5v3.2c0 2 .8 3.7 2 5"/><path d="M12 7.5a3.5 3.5 0 0 1 3.5 3.5v2.5c0 2.2.6 4 1.6 5.5"/><path d="M12 11v3c0 2 .4 3.7 1.2 5.2"/><path d="M19 11a7 7 0 0 0-3-5.7"/><path d="M19 13.5c0 1.5.2 2.8.7 4"/><path d="M5 15.5c.1 1.5.5 2.8 1.2 4"/></svg></button>
+    <button data-k="0">۰</button>
+    <button class="aux" id="padDel" aria-label="پاک کردن">⌫</button>
+  </div>
+  <button class="lockcancel" id="lockCancel">انصراف</button>
+</div></div>
 <!-- tips -->
 <div class="tipov" id="tipov"><div class="tipcard">
   <div class="tipico" id="tipIco"></div>
@@ -478,7 +649,7 @@ function stBadge(o){const s=ownerState(o);return `<span class="st ${s}">${STL[s]
 function render(){
   const raw=$("q").value, q=normText(raw);
   const c={in:0,out:0,unk:0};(cur()?.owners||[]).forEach(o=>c[ownerState(o)]++);
-  $("collectionHero").innerHTML=cur()?.photo?`<div style="display:flex;align-items:center;gap:10px;margin:8px 0 12px"><img src="${cur().photo}" style="width:72px;height:60px;object-fit:cover;border-radius:12px"><b>${esc(cur().name)}</b></div>`:`<div style="display:flex;justify-content:space-between;align-items:center;font-weight:800;margin:8px 0"><span>${esc(cur()?.name||"")}</span><small>${guardProfile?esc(guardProfile.name)+" • "+esc(guardProfile.call):""}</small></div>`;
+  $("collectionHero").innerHTML=`<div class="hero">${avatarHTML(cur(),"sav hv")}<b>${esc(cur().name)}</b><small>${guardProfile?esc(guardProfile.name)+" • "+esc(guardProfile.call):""}</small></div>`;
   $("statusIn").textContent=fa(c.in);$("statusOut").textContent=fa(c.out);$("statusUnk").textContent=fa(c.unk);
   document.querySelectorAll(".statuscard").forEach(b=>b.classList.toggle("active",b.dataset.status===statusFilter));
   let pool=[];
@@ -529,12 +700,19 @@ function render(){
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 
 // lists UI
+function avatarHTML(l,cls){return l.photo?`<img class="${cls}" src="${l.photo}" alt="">`:`<span class="${cls}">${esc(((l.name||"").trim().charAt(0))||"؟")}</span>`}
 function renderSel(){
-  $("listSel").innerHTML=db.lists.map(l=>`<option value="${l.id}" ${l.id===db.current?"selected":""}>${esc(l.name)} (${fa(l.owners.length)})</option>`).join("");
+  const l=cur();
+  $("swBtn").innerHTML=`${avatarHTML(l,"sav")}<span class="swn">${esc(l.name)}</span><span class="swc">${fa(l.owners.length)}</span><span class="swar">▾</span>`;
+  if($("sheetSwitch").classList.contains("open"))renderSwitch();
+}
+function renderSwitch(){
+  $("swList").innerHTML=db.lists.map(l=>`<button class="swrow ${l.id===db.current?"cur":""}" data-sw="${l.id}">${avatarHTML(l,"sav lg")}<span class="swn">${esc(l.name)}</span><small>${fa(l.owners.length)} مالک</small>${l.id===db.current?"<b>✓</b>":""}</button>`).join("");
 }
 function renderListsBox(){
   $("listsBox").innerHTML=db.lists.map(l=>`
-    <div class="renrow"><input value="${esc(l.name)}" data-inp="${l.id}" aria-label="نام مجموعه">
+    <div class="renrow ${l.id===db.current?"cur":""}"><button class="lavbtn" data-pick="${l.id}" aria-label="تغییر عکس مجموعه">${avatarHTML(l,"sav lg")}</button>
+    <input value="${esc(l.name)}" data-inp="${l.id}" aria-label="نام مجموعه">
     <button class="btn" data-sv="${l.id}">ذخیره</button>
     <button class="btn del" data-dl="${l.id}">حذف</button></div>`).join("");
 }
@@ -624,19 +802,30 @@ function setMode(m){
 $("mPlate").onclick=()=>setMode("plate");
 $("mName").onclick=()=>setMode("name");
 $("mList").onclick=()=>setMode("list");
-$("listSel").onchange=e=>{db.current=e.target.value;save();render()};
+$("swBtn").onclick=()=>{renderSwitch();$("sheetSwitch").classList.add("open");setTimeout(()=>showTip("switch"),300)};
+$("closeSwitch").onclick=()=>$("sheetSwitch").classList.remove("open");
+$("swList").addEventListener("click",e=>{
+  const b=e.target.closest("[data-sw]");if(!b)return;
+  db.current=b.dataset.sw;save();renderSel();render();
+  $("sheetSwitch").classList.remove("open");toast("وارد «"+cur().name+"» شدی");
+});
 
 // lists management
-$("manageBtn").onclick=()=>{renderListsBox();$("listPhotoPreview").src=cur().photo||"";$("listPhotoPreview").style.display=cur().photo?"block":"none";$("sheetLists").classList.add("open");setTimeout(()=>showTip("settings"),350)};
+$("manageBtn").onclick=()=>{renderListsBox();refreshSec();$("sheetLists").classList.add("open");setTimeout(()=>showTip("settings"),350)};
 $("closeLists").onclick=()=>$("sheetLists").classList.remove("open");
-$("listPhotoFile").onchange=e=>readImage(e.target.files[0],d=>{cur().photo=d;save();$("listPhotoPreview").src=d;$("listPhotoPreview").style.display="block";toast("عکس مجموعه ذخیره شد")});
+let pickListId=null;
+$("listPhotoFile").onchange=e=>{
+  const id=pickListId,f=e.target.files[0];e.target.value="";
+  readImage(f,d=>{const l=db.lists.find(x=>x.id===id);if(!l)return;l.photo=d;save();renderListsBox();renderSel();render();toast("عکس مجموعه ذخیره شد")});
+};
 $("addList").onclick=()=>{
   const n=$("newList").value.trim();if(!n){toast("اسم مجموعه را بنویس");return}
-  const l={id:uid(),name:n,owners:[]};db.lists.push(l);db.current=l.id;$("newList").value="";
-  save();renderSel();renderListsBox();render();toast("مجموعه ساخته شد");
+  db.lists.push({id:uid(),name:n,owners:[],guests:[]});$("newList").value="";
+  save();renderSel();renderListsBox();toast("مجموعه ساخته شد. از بالای صفحه اصلی واردش شو");
 };
 $("listsBox").addEventListener("click",e=>{
   const t=e.target;
+  const pk=t.closest("[data-pick]");if(pk){pickListId=pk.dataset.pick;$("listPhotoFile").click();return}
   if(t.dataset.sv){
     const l=db.lists.find(x=>x.id===t.dataset.sv);
     const n=t.parentNode.querySelector("input").value.trim();
@@ -676,7 +865,7 @@ $("importFile").onchange=e=>{
 };
 
 // close sheet on backdrop tap
-["sheetOwner","sheetLists","sheetReport"].forEach(id=>$(id).addEventListener("click",e=>{if(e.target.id===id)$(id).classList.remove("open")}));
+["sheetOwner","sheetLists","sheetReport","sheetGuest","sheetShare","sheetSwitch"].forEach(id=>$(id).addEventListener("click",e=>{if(e.target.id===id)$(id).classList.remove("open")}));
 
 // entry / exit
 let visitRef=null;
@@ -837,7 +1026,7 @@ $("rMake").onclick=()=>{
     pre.map((x,i)=>`<tr><td>${fa(i+1)}</td><td>${esc(x.o.name)}</td><td>${plateTd(x.o)}</td><td>${carTd(x.o)}</td><td>${adTd(x.o)}</td><td>${fmtDate(x.r.out)}<br><b>${fmtTime(x.r.out)}</b></td></tr>`).join("")}</tbody></table>`:"";
   const guestSection=(kind,title)=>{
     const rr=(l.guests||[]).filter(g=>g.kind===kind).flatMap(g=>(g.events||[]).filter(ev=>ev.time>=w.start&&ev.time<=w.end).map(ev=>({g,ev})));
-    return `<h2>${title}</h2><table><thead><tr><th>#</th><th>پلاک</th><th>مقصد</th><th>خدمات / بار</th><th>نوع تردد</th><th>تاریخ و ساعت</th></tr></thead><tbody>${rr.length?rr.map((x,i)=>`<tr><td>${fa(i+1)}</td><td>${esc(x.g.plate)}</td><td>${esc(x.g.dest)}</td><td>${esc([x.g.service,x.g.cargo].filter(Boolean).join(" / ")||"—")}</td><td>${x.ev.action==="in"?"ورود":"خروج"}</td><td>${fmtDate(x.ev.time)}<br>${fmtTime(x.ev.time)}</td></tr>`).join(""):`<tr><td colspan="6">موردی ثبت نشده</td></tr>`}</tbody></table>`;
+    return `<h2>${title}</h2><table><thead><tr><th>#</th><th>پلاک</th><th>مقصد</th><th>خدمات / بار</th><th>نوع تردد</th><th>تاریخ و ساعت</th></tr></thead><tbody>${rr.length?rr.map((x,i)=>`<tr><td>${fa(i+1)}</td><td>${g_plateCell(x.g)}</td><td>${esc(x.g.dest)}</td><td>${esc([x.g.service,x.g.cargo].filter(Boolean).join(" / ")||"—")}</td><td>${x.ev.action==="in"?"ورود":"خروج"}</td><td>${fmtDate(x.ev.time)}<br>${fmtTime(x.ev.time)}</td></tr>`).join(""):`<tr><td colspan="6">موردی ثبت نشده</td></tr>`}</tbody></table>`;
   };
   $("reportBody").innerHTML=`
     <h1>گزارش ورود و خروج — ${esc(l.name)}</h1>
@@ -845,7 +1034,7 @@ $("rMake").onclick=()=>{
     تعداد ثبت: ${fa(rows.length)} • تعداد مالکین: ${fa(people)}${pre.length?" • بیرون از قبل: "+fa(pre.length):""}<br>
     تهیه شده: ${fmtDateLong(now)} ساعت ${fmtTime(now)}</div>
     <table><thead><tr><th>#</th><th>نام</th><th>پلاک</th><th>خودرو</th><th>آدرس</th><th>شیفت</th><th>ورود</th><th>خروج</th></tr></thead>
-    <tbody>${tr}</tbody></table>${preHtml}${guestSection("visitor","تردد غیرمالکین — مهمان")}${guestSection("service","تردد غیرمالکین — خودروهای خدماتی")}`;
+    <tbody>${tr}</tbody></table>${preHtml}${guestSection("visitor","تردد غیرمالکین — مهمان")}${guestSection("service","تردد غیرمالکین — خودروهای خدماتی")}${reportFoot()}`;
   $("sheetReport").classList.remove("open");
   $("reportView").classList.add("open");
   $("reportView").scrollTop=0;
@@ -872,15 +1061,24 @@ const TIPS={
     {i:"👋",t:"خوش آمدی به دفتر مالکین",p:"این دفتر دیجیتال حراست توست. مالکین را ثبت کن، با پلاک یا اسم پیدایشان کن و ورود و خروجشان را بنویس. چند پیام کوتاه راهنما را ببین."},
     {i:"🔎",t:"جستجوی پلاک و اسم",p:"بالای صفحه «جستجوی پلاک» را انتخاب کن و فقط چند رقم بزن، مثلاً ۴۵. پلاک‌های نزدیک نشان داده می‌شوند. برای پیدا کردن با اسم، «جستجوی اسم» را بزن."},
     {i:"📋",t:"لیست مالکین",p:"با دکمه «لیست مالکین» همه ثبت‌شده‌ها را یک‌جا می‌بینی. برای افزودن مالک جدید، دکمه قرمز + پایین صفحه را بزن."},
+    {i:"🚗",t:"ورود و خروج غیرمالکین",p:"دکمه «ورود و خروج غیرمالکین» یک صفحه جدا باز می‌کند. مهمان‌ها و خودروهای خدماتی را آنجا ثبت کن؛ ثبتشان از مالکین کاملاً جداست."},
+    {i:"🏘️",t:"چند مجموعه",p:"اسم مجموعه را بالای صفحه بزن تا بین مجموعه‌ها جابه‌جا شوی، مثل عوض کردن حساب. مجموعه جدید را از ⚙ تنظیمات می‌سازی."},
     {i:"🚪",t:"ثبت ورود و خروج",p:"روی اسم هر مالک بزن تا ورود یا خروجش را با ساعت دقیق ثبت کنی. شیفت صبح، عصر یا شب هم خودکار نوشته می‌شود."},
     {i:"📄",t:"گزارش و پشتیبان",p:"با دکمه 📄 گزارش PDF شیفتت را بگیر، و با ⚙ از اطلاعات پشتیبان بگیر تا هیچ‌وقت از بین نروند. موفق باشی!"}
   ],
   owner:[{i:"➕",t:"ثبت مالک",p:"اسم، تلفن و پلاک را وارد کن. نوع و رنگ خودرو، بلوک، خیابان، واحد و طبقه اختیاری‌اند و اگر نداری خالی بگذار. پلاک را به‌ترتیب بزن: ۲ رقم، حرف، ۳ رقم، کد ایران."}],
   visit:[{i:"🚪",t:"ورود و خروج",p:"ورود یا خروج را با یک لمس ثبت کن؛ هر دو دکمه همیشه فعال‌اند. اگر مالکی قبل از شیفت تو رفته (مثلاً ساعت ۲۱)، «ثبت با ساعت دلخواه» را روشن کن و همان ساعت را بزن تا در گزارش بیاید."}],
-  report:[{i:"📄",t:"گزارش PDF",p:"ساعت شروع و پایان شیفت را بزن یا یکی از دکمه‌های صبح، عصر و شب را انتخاب کن. بازه را چک کن و «ساخت گزارش» را بزن. بعد «ذخیره PDF» و در صفحه چاپ گزینه Save as PDF را انتخاب کن."}],
-  settings:[{i:"⚙",t:"تنظیمات",p:"اینجا مجموعه می‌سازی، اسمش را عوض می‌کنی، ورود و خروج را ریست می‌کنی و پشتیبان می‌گیری. پایین صفحه هم راه ارتباط با پشتیبانی هست."}],
+  report:[{i:"📄",t:"گزارش PDF",p:"ساعت شروع و پایان شیفت را بزن یا یکی از دکمه‌های صبح، عصر و شب را انتخاب کن. بازه را چک کن و «ساخت گزارش» را بزن. بعد «ذخیره PDF» و در صفحه چاپ گزینه Save as PDF را انتخاب کن. اسم تو آخر گزارش نوشته می‌شود."}],
+  settings:[{i:"⚙",t:"تنظیمات",p:"اینجا مجموعه می‌سازی، اسم و عکس هر مجموعه را عوض می‌کنی، مالکین را برای نگهبان دیگر می‌فرستی یا از او می‌گیری، پروفایل و قفل برنامه را تنظیم می‌کنی و پشتیبان می‌گیری. پایین صفحه هم راه ارتباط با پشتیبانی هست."}],
   listmode:[{i:"📋",t:"لیست مالکین",p:"همه مالکین این مجموعه اینجاست. کادر بالا فقط لیست را فیلتر می‌کند. روی اسم هر مالک بزن تا ورود و خروجش را ثبت کنی."}],
-  camera:[{i:"📷",t:"پلاک‌خوان (آزمایشی)",p:"از پلاک خودرو عکس بگیر؛ برنامه می‌خواندش و اگر مالکش ثبت باشد نشانش می‌دهد. خواندن همیشه دقیق نیست و بار اول به اینترنت نیاز دارد. نتیجه را قبل از ثبت چک کن."}]
+  camera:[{i:"📷",t:"پلاک‌خوان (آزمایشی)",p:"از پلاک خودرو عکس بگیر؛ برنامه می‌خواندش و اگر مالکش ثبت باشد نشانش می‌دهد. خواندن همیشه دقیق نیست و بار اول به اینترنت نیاز دارد. نتیجه را قبل از ثبت چک کن."}],
+  guests:[{i:"🚗",t:"ورود و خروج غیرمالکین",p:"بالا «مهمان» یا «خدمات» را انتخاب کن. با دکمه + پایین صفحه خودرو را با پلاکش ثبت کن و با دکمه‌های ورود و خروج ترددش را بنویس. بالای صفحه می‌توانی پلاک یا مقصد را جستجو کنی."}],
+  guestForm:[{i:"➕",t:"ثبت خودرو",p:"پلاک را به‌ترتیب بزن: ۲ رقم، حرف، ۳ رقم، کد ایران؛ برای منطقه آزاد نوع پلاک را عوض کن. مقصد اجباری است و عکس‌ها اختیاری‌اند. اگر «ثبت ورود همین حالا» روشن باشد، ورود خودرو هم ثبت می‌شود."}],
+  switch:[{i:"🏘️",t:"عوض کردن مجموعه",p:"مجموعه‌ای را که می‌خواهی با آن کار کنی انتخاب کن. هر مجموعه مالکین، ورود و خروج و عکس جدا دارد. مجموعه جدید را از ⚙ تنظیمات می‌سازی."}],
+  share:[{i:"📤",t:"اشتراک مالکین",p:"مجموعه‌هایی را که می‌خواهی بفرستی تیک بزن و «آماده‌سازی و ارسال» را بزن. فایل ساخته می‌شود و با تلگرام، واتساپ و ... برای نگهبان دیگر می‌فرستی. فقط اطلاعات مالکین فرستاده می‌شود، نه ورود و خروج‌ها."}],
+  restore:[{i:"📥",t:"بازیابی مالکین",p:"فایلی را که برایت فرستاده‌اند اول در گوشی ذخیره کن، بعد آن را اینجا انتخاب کن. مالکین به برنامه اضافه می‌شوند. اطلاعات فعلی تو پاک نمی‌شود و مالکین تکراری دوباره اضافه نمی‌شوند."}],
+  security:[{i:"🔒",t:"قفل برنامه",p:"با رمز پین ۴ رقمی، برنامه هر بار که باز شود و بعد از یک دقیقه دور بودن از آن قفل می‌شود. رمز را دو بار می‌زنی تا مطمئن شویم درست است. رمز را فراموش نکن؛ راه بازیابی ندارد. اگر گوشی پشتیبانی کند، می‌توانی اثر انگشت را هم فعال کنی."}],
+  profile:[{i:"👤",t:"پروفایل نگهبان",p:"نام، تلفن و کد بی‌سیم را اینجا ثبت کن. این اطلاعات فقط روی همین گوشی می‌ماند و اسمت آخر گزارش PDF نوشته می‌شود."}]
 };
 let tipQ=null,tipI=0,tipId=null,tipCb=null;
 function showTip(id,cb){
@@ -990,8 +1188,9 @@ function openProfile(required=false){
  profilePhotoData=guardProfile?.photo||"";profileAvatar=guardProfile?.avatar||"🛡️";showProfileAvatar();
  $("profileSheet").dataset.required=required?"1":"0";$("profileSkip").style.display=required?"":"";
  $("profileSheet").classList.add("open");
+ if(!required)setTimeout(()=>showTip("profile"),350);
 }
-$("profileQuick").onclick=()=>openProfile(false);$("profileSettings").onclick=()=>openProfile(false);
+$("profileSettings").onclick=()=>openProfile(false);
 $("profilePhotoFile").onchange=e=>readImage(e.target.files[0],d=>{profilePhotoData=d;showProfileAvatar()});
 function showProfileAvatar(){const el=$("profileAvatarPreview");if(!el)return;if(profilePhotoData){el.innerHTML=`<img src="${profilePhotoData}" style="width:76px;height:76px;border-radius:50%;object-fit:cover">`}else el.textContent=profileAvatar||" "}
 $("profileSheet").addEventListener("click",e=>{const b=e.target.closest("[data-avatar]");if(b){profileAvatar=b.dataset.avatar;profilePhotoData="";showProfileAvatar()}});
@@ -1000,39 +1199,323 @@ $("profileSave").onclick=()=>{
  if(!name||!phone||!call){toast("نام و نام خانوادگی، شماره تلفن و کد بی‌سیم اجباری هستند");return}
  guardProfile={name,phone,call,photo:profilePhotoData,avatar:profileAvatar,updatedAt:Date.now()};
  try{localStorage.setItem(PROFILE_KEY,JSON.stringify(guardProfile))}catch(e){toast("ذخیره پروفایل انجام نشد");return}
- $("profileSheet").classList.remove("open");toast("پروفایل ذخیره شد");
+ $("profileSheet").classList.remove("open");toast("پروفایل ذخیره شد");render();
+ if(!seen.welcome)setTimeout(()=>showTip("welcome"),400);
 };
 $("profileSkip").onclick=()=>{if($("profileSheet").dataset.required==="1"){toast("فقط عکس اختیاری است؛ اطلاعات اجباری را تکمیل کن");return}$("profileSheet").classList.remove("open")};
 
-// ثبت جداگانه خودروهای مهمان و خدمات
-$("guestBtn").onclick=()=>{$("guestSheet").classList.add("open");renderGuestRecords();setGuestKind("visitor")};
-$("guestCancel").onclick=()=>$("guestSheet").classList.remove("open");
-$("guestTabVisitor").onclick=()=>setGuestKind("visitor");$("guestTabService").onclick=()=>setGuestKind("service");
-function setGuestKind(k){guestKind=k;$("guestTabVisitor").classList.toggle("on",k==="visitor");$("guestTabService").classList.toggle("on",k==="service");$("serviceFields").style.display=k==="service"?"block":"none";$("guestDestLabel").textContent=k==="visitor"?"مهمان به منزل چه کسی می‌رود؟ *":"منزل / واحد مقصد *"}
-$("guestCarFile").onchange=e=>readImage(e.target.files[0],d=>guestCarPhoto=d);
-$("guestCargoFile").onchange=e=>readImage(e.target.files[0],d=>guestCargoPhoto=d);
-$("guestSave").onclick=()=>{
- const plate=$("guestPlate").value.trim(),dest=$("guestDest").value.trim();
- if(!plate||!dest){toast("شماره پلاک و مقصد اجباری هستند");return}
- cur().guests=cur().guests||[];
- cur().guests.push({id:uid(),kind:guestKind,plate,dest,service:$("guestService").value.trim(),cargo:$("guestCargo").value.trim(),carPhoto:guestCarPhoto,cargoPhoto:guestCargoPhoto,events:[],createdAt:Date.now()});
- save();$("guestPlate").value="";$("guestDest").value="";$("guestService").value="";$("guestCargo").value="";
- guestCarPhoto="";guestCargoPhoto="";renderGuestRecords();toast("مشخصات خودرو ذخیره شد؛ حالا ورود یا خروج را ثبت کن");
-};
-function renderGuestRecords(){
- const arr=(cur().guests||[]).slice().reverse();
- $("guestRecords").innerHTML="<h3>سوابق خودروهای غیرمالک</h3>"+(arr.length?arr.map(g=>`<div class="guestitem"><b>${g.kind==="visitor"?"مهمان":"خدمات"} — ${esc(g.plate)}</b><div>${esc(g.dest)} ${g.service?" • "+esc(g.service):""} ${g.cargo?" • بار: "+esc(g.cargo):""}</div>${g.carPhoto?`<img class="smallphoto" src="${g.carPhoto}" alt="خودرو">`:""}${g.cargoPhoto?`<img class="smallphoto" src="${g.cargoPhoto}" alt="محموله">`:""}<div class="hint">${(g.events||[]).map(v=>(v.action==="in"?"ورود":"خروج")+" — "+fmtDate(v.time)+" "+fmtTime(v.time)).join("<br>")||"هنوز ترددی ثبت نشده"}</div><div class="actions"><button data-gevent="in" data-gid="${g.id}">ورود</button><button data-gevent="out" data-gid="${g.id}">خروج</button></div></div>`).join(""):"<div class='empty'>هنوز خودرویی ثبت نشده است.</div>");
+// ---------- non-owner (guest / service) page ----------
+let gStatus=null;
+function g_list(){return (cur().guests||[]).filter(g=>g.kind===guestKind)}
+function g_state(g){const e=g.events||[];if(!e.length)return"unk";return e[e.length-1].action==="in"?"in":"out"}
+function g_badge(g){const st=g_state(g);return `<span class="st ${st}">${STL[st]}</span>`}
+function g_last(g){const e=g.events||[];return e.length?e[e.length-1].time:(g.createdAt||0)}
+function gPlateText(g){
+  if(g.plateType==="free")return "منطقه آزاد: "+fa([g.fzTop,g.fzSide,g.fzBottom,g.fzRegion].filter(Boolean).join(" / "));
+  if(g.p1)return fa(g.p1)+" "+g.p2+" "+fa(g.p3)+" - "+fa(g.p4);
+  return g.plate||"";
 }
-$("guestRecords").addEventListener("click",e=>{
- const b=e.target.closest("[data-gevent]");if(!b)return;
- const g=(cur().guests||[]).find(x=>x.id===b.dataset.gid);if(!g)return;
- const time=Date.now();g.events=g.events||[];g.events.push({action:b.dataset.gevent,time});save();renderGuestRecords();toast((b.dataset.gevent==="in"?"ورود":"خروج")+" ثبت شد");
+function g_plateCell(g){return g.p1?`<span dir="ltr">${esc(gPlateText(g))}</span>`:esc(gPlateText(g))}
+function g_plateHTML(g){return (g.plateType==="free"||g.p1)?plateHTML(g):`<div class="gplate">${esc(g.plate||"—")}</div>`}
+function renderGuests(){
+  const c=cur(),all=g_list();
+  const cnt={in:0,out:0,unk:0};all.forEach(g=>cnt[g_state(g)]++);
+  $("gStIn").textContent=fa(cnt.in);$("gStOut").textContent=fa(cnt.out);$("gStUnk").textContent=fa(cnt.unk);
+  document.querySelectorAll("#gStatus .statuscard").forEach(b=>b.classList.toggle("active",b.dataset.gs===gStatus));
+  $("gTitle").innerHTML=`${avatarHTML(c,"sav")}<div style="min-width:0"><div class="t1">ورود و خروج غیرمالکین</div><div class="t2">${esc(c.name)}</div></div>`;
+  $("gtVisitor").classList.toggle("on",guestKind==="visitor");$("gtService").classList.toggle("on",guestKind==="service");
+  const toks=normText($("gq").value).split(/\s+/).filter(Boolean);
+  const rows=all.filter(g=>!gStatus||g_state(g)===gStatus).filter(g=>{
+    if(!toks.length)return true;
+    const h=normText(gPlateText(g)+" "+(g.dest||"")+" "+(g.service||"")+" "+(g.cargo||""));
+    return toks.every(t=>h.includes(t));
+  }).sort((a,b)=>g_last(b)-g_last(a));
+  $("gCount").textContent=(guestKind==="visitor"?"مهمان‌ها: ":"خودروهای خدماتی: ")+fa(rows.length);
+  $("gList").innerHTML=rows.length?rows.slice(0,200).map(g=>{
+    const ev=(g.events||[]).slice(-3).reverse().map(v=>`<div class="hrow"><b>${v.action==="in"?"ورود":"خروج"}</b><span>${fmtDate(v.time)} — ${fmtTime(v.time)}</span></div>`).join("")||`<div class="hint">هنوز ترددی ثبت نشده</div>`;
+    const meta=g.kind==="service"?esc([g.service,g.cargo?("بار: "+g.cargo):""].filter(Boolean).join(" • ")):"مهمان";
+    const ph=(g.carPhoto||g.cargoPhoto)?`<div style="display:flex;gap:8px;margin-top:8px">${g.carPhoto?`<img class="gth" src="${g.carPhoto}" alt="خودرو">`:""}${g.cargoPhoto?`<img class="gth" src="${g.cargoPhoto}" alt="محموله">`:""}</div>`:"";
+    return `<div class="item"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">${g_plateHTML(g)}${g_badge(g)}</div>
+      <div class="name">${esc(g.dest||"")}</div><div class="meta">${meta}</div>${ph}
+      <div class="hist">${ev}</div>
+      <div class="vbtns" style="margin:10px 0 0"><button class="vin" data-gev="in" data-gid="${g.id}">ورود</button><button class="vout" data-gev="out" data-gid="${g.id}">خروج</button></div>
+      <div class="row"><button class="btn del" data-gdel="${g.id}">حذف</button></div></div>`;
+  }).join(""):`<div class="empty">${all.length?"چیزی پیدا نشد.":"هنوز خودرویی ثبت نشده.<br>دکمه + پایین صفحه را بزن."}</div>`;
+}
+function openGuestPage(){
+  gStatus=null;$("gq").value="";guestKind="visitor";renderGuests();
+  $("guestPage").classList.add("open");$("guestPage").scrollTop=0;
+  try{history.pushState({g:1},"")}catch(e){}
+  setTimeout(()=>showTip("guests"),350);
+}
+function closeGuestPage(){$("guestPage").classList.remove("open");$("sheetGuest").classList.remove("open")}
+$("mGuest").onclick=openGuestPage;
+$("gBack").onclick=()=>{if(history.state&&history.state.g)history.back();else closeGuestPage()};
+window.addEventListener("popstate",closeGuestPage);
+$("gtVisitor").onclick=()=>{guestKind="visitor";gStatus=null;renderGuests()};
+$("gtService").onclick=()=>{guestKind="service";gStatus=null;renderGuests()};
+$("gq").addEventListener("input",renderGuests);
+$("gStatus").addEventListener("click",e=>{const b=e.target.closest("[data-gs]");if(!b)return;gStatus=gStatus===b.dataset.gs?null:b.dataset.gs;renderGuests()});
+$("gList").addEventListener("click",e=>{
+  const b=e.target.closest("[data-gev],[data-gdel]");if(!b)return;
+  const l=cur(),list=l.guests||[];
+  if(b.dataset.gdel){
+    const g=list.find(x=>x.id===b.dataset.gdel);
+    if(g&&confirm("«"+gPlateText(g)+"» حذف شود؟")){l.guests=list.filter(x=>x.id!==g.id);save();renderGuests()}
+    return;
+  }
+  const g=list.find(x=>x.id===b.dataset.gid);if(!g)return;
+  const act=b.dataset.gev,st=g_state(g);
+  if(st===act&&!confirm("آخرین وضعیت «"+(act==="in"?"داخل":"بیرون")+"» ثبت شده. "+(act==="in"?"ورود":"خروج")+" تازه هم ثبت شود؟"))return;
+  const T=Date.now();g.events=g.events||[];g.events.push({action:act,time:T});
+  if(g.events.length>40)g.events=g.events.slice(-40);
+  save();renderGuests();toast((act==="in"?"ورود":"خروج")+" ثبت شد ✓ "+fmtTime(T));
 });
 
-// الزام تکمیل مشخصات در اولین ورود پس از این نسخه
+// registration form
+$("gp2").innerHTML=LETTERS.map(l=>`<option>${l}</option>`).join("");
+["gp1","gp3","gp4"].forEach(i=>digitsOnly($(i)));
+$("gp1").addEventListener("input",()=>{if($("gp1").value.length===2)$("gp2").focus()});
+$("gp2").addEventListener("change",()=>$("gp3").focus());
+$("gp3").addEventListener("input",()=>{if($("gp3").value.length===3)$("gp4").focus()});
+function gPlateToggle(){const f=$("gPlateType").value==="free";$("gNormalPlate").style.display=f?"none":"block";$("gFreePlate").style.display=f?"block":"none"}
+$("gPlateType").onchange=gPlateToggle;
+["gfzTop","gfzSide","gfzBottom","gfzRegion"].forEach(k=>$(k).oninput=()=>{$("gfzPreview").innerHTML=plateHTML({plateType:"free",fzTop:$("gfzTop").value,fzSide:$("gfzSide").value,fzBottom:$("gfzBottom").value,fzRegion:$("gfzRegion").value})});
+$("gCarFile").onchange=e=>readImage(e.target.files[0],d=>guestCarPhoto=d);
+$("gCargoFile").onchange=e=>readImage(e.target.files[0],d=>guestCargoPhoto=d);
+function openGuestForm(){
+  ["gp1","gp3","gp4","gDest","gService","gCargo","gfzTop","gfzSide","gfzBottom","gfzRegion"].forEach(i=>$(i).value="");
+  $("gp2").value="الف";$("gPlateType").value="normal";gPlateToggle();$("gfzPreview").innerHTML="";
+  guestCarPhoto="";guestCargoPhoto="";$("gCarFile").value="";$("gCargoFile").value="";$("gLogIn").checked=true;
+  const v=guestKind==="visitor";
+  $("gFormTitle").textContent=v?"ثبت مهمان جدید":"ثبت خودروی خدماتی";
+  $("gServiceFields").style.display=v?"none":"block";
+  $("gDestLabel").textContent=v?"مهمان به منزل چه کسی می‌رود؟ *":"منزل / واحد مقصد *";
+  $("sheetGuest").classList.add("open");
+  setTimeout(()=>showTip("guestForm"),350);
+}
+$("gAdd").onclick=openGuestForm;
+$("gCancel").onclick=()=>$("sheetGuest").classList.remove("open");
+$("gSave").onclick=()=>{
+  const type=$("gPlateType").value,n=type==="normal",f=type==="free";
+  const p1=en($("gp1").value),p2=$("gp2").value,p3=en($("gp3").value),p4=en($("gp4").value);
+  const dest=$("gDest").value.trim();
+  if(n&&(p1.length!==2||p3.length!==3||p4.length<2)){toast("پلاک کامل نیست: ۲ رقم، حرف، ۳ رقم، کد ایران ۲ رقمی");return}
+  if(f&&!$("gfzTop").value.trim()&&!$("gfzBottom").value.trim()){toast("شماره پلاک منطقه آزاد را وارد کن");return}
+  if(!dest){toast("مقصد را وارد کن");return}
+  const sv=guestKind==="service";
+  const rec={kind:guestKind,plateType:type,p1:n?p1:"",p2:n?p2:"",p3:n?p3:"",p4:n?p4:"",
+    fzTop:f?$("gfzTop").value.trim():"",fzSide:f?$("gfzSide").value.trim():"",fzBottom:f?$("gfzBottom").value.trim():"",fzRegion:f?$("gfzRegion").value.trim():"",
+    dest,service:sv?$("gService").value.trim():"",cargo:sv?$("gCargo").value.trim():""};
+  rec.plate=gPlateText(rec);
+  const same=(a,b)=>a.kind===b.kind&&a.plateType===b.plateType&&["p1","p2","p3","p4","fzTop","fzSide","fzBottom","fzRegion"].every(k=>(a[k]||"")===(b[k]||""));
+  const l=cur();l.guests=l.guests||[];
+  let g=l.guests.find(x=>same(x,rec));
+  if(g){
+    if(!confirm("این پلاک قبلاً ثبت شده. همان سابقه به‌روز شود؟"))return;
+    Object.assign(g,{dest:rec.dest,service:rec.service,cargo:rec.cargo});
+    if(guestCarPhoto)g.carPhoto=guestCarPhoto;if(guestCargoPhoto)g.cargoPhoto=guestCargoPhoto;
+  }else{
+    g={id:uid(),...rec,carPhoto:guestCarPhoto,cargoPhoto:guestCargoPhoto,events:[],createdAt:Date.now()};
+    l.guests.push(g);
+  }
+  if($("gLogIn").checked){g.events=g.events||[];g.events.push({action:"in",time:Date.now()})}
+  save();$("sheetGuest").classList.remove("open");gStatus=null;renderGuests();
+  toast($("gLogIn").checked?"ثبت شد و ورود نوشته شد ✓":"مشخصات ثبت شد ✓");
+};
 
-load();renderSel();render();
-setTimeout(()=>{if(!guardProfile||!guardProfile.name||!guardProfile.phone||!guardProfile.call)openProfile(true);else showTip("welcome")},500);
+// ---------- report footer ----------
+function reportFoot(){
+  const n=guardProfile&&guardProfile.name?esc(guardProfile.name):"—";
+  const c=guardProfile&&guardProfile.call?" — کد بی‌سیم: "+esc(guardProfile.call):"";
+  return `<div class="rfoot">تهیه‌شده توسط: <b>${n}</b>${c}</div>`;
+}
+
+// ---------- share / restore owners ----------
+const PHOTO_OK=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
+const OWNER_KEYS=["plateType","fzTop","fzSide","fzBottom","fzRegion","name","phone","note","block","street","unit","floor","car","color","p1","p2","p3","p4"];
+function ownerKey(o){
+  if(o.plateType==="free")return "f|"+[o.fzTop,o.fzSide,o.fzBottom,o.fzRegion].map(x=>normText(x||"")).join("|");
+  if(o.p1)return "n|"+[o.p1,o.p2,o.p3,o.p4].join("|");
+  return "x|"+normText(o.name||"")+"|"+en(o.phone||"");
+}
+$("shareBtn").onclick=()=>{
+  $("shareList").innerHTML=db.lists.map(l=>`<label class="chk2"><input type="checkbox" data-sh="${l.id}" ${l.id===db.current?"checked":""}>${avatarHTML(l,"sav")}<span>${esc(l.name)}</span><small>${fa(l.owners.length)} مالک</small></label>`).join("");
+  $("sheetShare").classList.add("open");
+  setTimeout(()=>showTip("share"),300);
+};
+$("shareCancel").onclick=()=>$("sheetShare").classList.remove("open");
+async function sendFile(text,name){
+  const mk=type=>[new File([text],name,{type})];
+  const msg={title:"مالکین",text:"فایل مالکین. در برنامه «دفتر مالکین» از تنظیمات، «بازیابی مالکین» را بزن و این فایل را انتخاب کن."};
+  try{
+    for(const t of ["application/json","text/plain"]){
+      const files=mk(t);
+      if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files,...msg});toast("فایل آماده ارسال شد");return}
+    }
+  }catch(err){if(err&&err.name==="AbortError")return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"application/json"}));a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  toast("فایل ذخیره شد؛ از فایل‌های گوشی برای دوستت بفرست");
+}
+$("shareGo").onclick=()=>{
+  const ids=[...document.querySelectorAll("[data-sh]:checked")].map(x=>x.dataset.sh);
+  if(!ids.length){toast("حداقل یک مجموعه را انتخاب کن");return}
+  const lists=db.lists.filter(l=>ids.includes(l.id)).map(l=>({name:l.name,photo:l.photo||"",owners:l.owners.map(o=>{const c={...o};delete c.log;delete c.id;return c})}));
+  if(!lists.some(l=>l.owners.length)){toast("مجموعه انتخاب‌شده مالکی ندارد");return}
+  const d=new Date();
+  const name="malekin-owners-"+d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()+".json";
+  $("sheetShare").classList.remove("open");
+  sendFile(JSON.stringify({app:"malekin",type:"owners-share",v:1,at:Date.now(),lists}),name);
+};
+$("restoreBtn").onclick=()=>showTip("restore",()=>$("restoreFile").click());
+$("restoreFile").onchange=e=>{
+  const f=e.target.files[0];e.target.value="";if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    let d;
+    try{d=JSON.parse(r.result);if(!d||!Array.isArray(d.lists))throw 0}catch(err){toast("فایل معتبر نیست");return}
+    const inc=d.lists.filter(l=>l&&Array.isArray(l.owners));
+    const total=inc.reduce((n,l)=>n+l.owners.length,0);
+    if(!inc.length||!total){toast("در این فایل مالکی پیدا نشد");return}
+    if(!confirm(fa(total)+" مالک از "+fa(inc.length)+" مجموعه به برنامه اضافه شود؟\n(اطلاعات فعلی پاک نمی‌شود و مالکین تکراری رد می‌شوند)"))return;
+    let added=0,dup=0,first=null;
+    inc.forEach(il=>{
+      const nm=String(il.name||"").trim()||"مجموعه جدید";
+      let t=db.lists.find(l=>normText(l.name)===normText(nm));
+      if(!t){
+        const only=db.lists.length===1&&db.lists[0];
+        if(only&&only.name==="مجموعه ۱"&&!only.owners.length&&!(only.guests||[]).length){t=only;t.name=nm}
+        else{t={id:uid(),name:nm,owners:[],guests:[]};db.lists.push(t)}
+      }
+      if(!t.photo&&typeof il.photo==="string"&&PHOTO_OK.test(il.photo))t.photo=il.photo;
+      const keys=new Set(t.owners.map(ownerKey));
+      il.owners.forEach(o=>{
+        if(!o||typeof o.name!=="string"||!o.name.trim())return;
+        const c={id:uid(),log:[]};
+        OWNER_KEYS.forEach(k=>{c[k]=o[k]==null?"":String(o[k])});
+        c.photo=(typeof o.photo==="string"&&PHOTO_OK.test(o.photo))?o.photo:"";
+        if(c.plateType!=="free")c.plateType="normal";
+        const k=ownerKey(c);
+        if(keys.has(k)){dup++;return}
+        keys.add(k);t.owners.push(c);added++;
+      });
+      if(!first)first=t;
+    });
+    if(first)db.current=first.id;
+    save();renderSel();renderListsBox();render();
+    toast(fa(added)+" مالک اضافه شد"+(dup?" • "+fa(dup)+" تکراری رد شد":""));
+  };
+  r.readAsText(f);
+};
+
+// ---------- security: PIN + fingerprint ----------
+const LOCK_KEY="malekin.lock.v1";
+let lockCfg=null;try{lockCfg=JSON.parse(localStorage.getItem(LOCK_KEY)||"null")}catch(e){lockCfg=null}
+if(lockCfg&&!lockCfg.hash)lockCfg=null;
+function saveLock(){try{if(lockCfg)localStorage.setItem(LOCK_KEY,JSON.stringify(lockCfg));else localStorage.removeItem(LOCK_KEY)}catch(e){toast("ذخیره تنظیمات امنیتی انجام نشد")}}
+async function hashPin(pin,salt){
+  const s=salt+":"+pin;
+  try{if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("")}}catch(e){}
+  let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return "w"+h;
+}
+function b64(buf){let s="";new Uint8Array(buf).forEach(x=>s+=String.fromCharCode(x));return btoa(s)}
+function unb64(s){const r=atob(s),u=new Uint8Array(r.length);for(let i=0;i<r.length;i++)u[i]=r.charCodeAt(i);return u}
+let fpOK=false;
+try{if(window.PublicKeyCredential&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable)PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(v=>{fpOK=!!v;refreshSec()}).catch(()=>{})}catch(e){}
+function refreshSec(){
+  $("pinToggle").checked=!!lockCfg;
+  $("fpToggle").checked=!!(lockCfg&&lockCfg.fp);
+  $("fpToggle").disabled=!lockCfg||!fpOK;
+  $("fpNote").textContent=!fpOK?"گوشی یا مرورگر شما از اثر انگشت پشتیبانی نمی‌کند":(!lockCfg?"اول رمز پین را فعال کن":"باز کردن سریع برنامه با اثر انگشت");
+}
+let padMode="",padBuf="",padFirst="",padDone=null,padFail=0,padBlock=0,padBusy=false,pendingStart=null;
+const PADT={unlock:"رمز ورود را وارد کن",verify:"رمز فعلی را وارد کن",set1:"یک رمز ۴ رقمی انتخاب کن",set2:"رمز را دوباره وارد کن"};
+function drawPad(msg){
+  $("lockT").textContent=PADT[padMode]||"";
+  $("lockS").textContent=msg||"";
+  document.querySelectorAll("#pdots i").forEach((d,i)=>d.classList.toggle("f",i<padBuf.length));
+  $("lockCancel").style.display=padMode==="unlock"?"none":"";
+  $("padFp").style.visibility=(padMode==="unlock"&&lockCfg&&lockCfg.fp)?"visible":"hidden";
+}
+function openPad(mode,done){padMode=mode;padBuf="";padFirst="";padDone=done||null;drawPad();$("lockov").classList.add("open");if(mode==="unlock")setTimeout(tryFp,350)}
+function closePad(){$("lockov").classList.remove("open")}
+function unlockOk(){closePad();if(pendingStart){const f=pendingStart;pendingStart=null;f()}}
+function padShake(msg){const d=$("pdots");d.classList.remove("shake");void d.offsetWidth;d.classList.add("shake");if(navigator.vibrate)try{navigator.vibrate(60)}catch(_){}padBuf="";drawPad(msg)}
+async function padEnter(){
+  const pin=padBuf;padBusy=true;
+  try{
+    if(padMode==="set1"){padFirst=pin;padMode="set2";padBuf="";drawPad();return}
+    if(padMode==="set2"){
+      if(pin!==padFirst){padMode="set1";padFirst="";padShake("دو رمز یکی نبود. دوباره از اول بزن");return}
+      const salt=b64(crypto.getRandomValues(new Uint8Array(12)));
+      lockCfg={salt,hash:await hashPin(pin,salt),fp:null};saveLock();
+      closePad();const f=padDone;padDone=null;if(f)f(true);return;
+    }
+    if(Date.now()<padBlock){padShake("چند لحظه صبر کن و دوباره امتحان کن");return}
+    const h=await hashPin(pin,lockCfg.salt);
+    if(h===lockCfg.hash){
+      padFail=0;
+      if(padMode==="unlock")unlockOk();
+      else{closePad();const f=padDone;padDone=null;if(f)f(true)}
+    }else{
+      padFail++;
+      if(padFail>=5){padFail=0;padBlock=Date.now()+30000;padShake("۵ بار اشتباه شد؛ ۳۰ ثانیه صبر کن")}
+      else padShake("رمز اشتباه است");
+    }
+  }finally{padBusy=false}
+}
+$("pad").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||padBusy)return;
+  if(navigator.vibrate)try{navigator.vibrate(8)}catch(_){}
+  if(b.id==="padFp"){tryFp();return}
+  if(b.id==="padDel"){padBuf=padBuf.slice(0,-1);drawPad();return}
+  const k=b.dataset.k;if(k==null||padBuf.length>=4)return;
+  padBuf+=k;drawPad();
+  if(padBuf.length===4)setTimeout(padEnter,140);
+});
+document.addEventListener("keydown",e=>{
+  if(!$("lockov").classList.contains("open"))return;
+  if(/^[0-9]$/.test(e.key)){const b=$("pad").querySelector('[data-k="'+e.key+'"]');if(b)b.click()}
+  else if(e.key==="Backspace")$("padDel").click();
+});
+$("lockCancel").onclick=()=>{const f=padDone;padDone=null;closePad();if(f)f(false)};
+async function tryFp(){
+  if(!lockCfg||!lockCfg.fp||padMode!=="unlock"||!$("lockov").classList.contains("open"))return;
+  try{
+    const c=await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:"public-key",id:unb64(lockCfg.fp),transports:["internal"]}],userVerification:"required",timeout:60000}});
+    if(c){padFail=0;unlockOk()}
+  }catch(e){}
+}
+async function enrollFp(){
+  const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:"دفتر مالکین"},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:"guard",displayName:"نگهبان"},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required",residentKey:"discouraged"},timeout:60000,attestation:"none"}});
+  return b64(c.rawId);
+}
+$("pinToggle").onchange=e=>{
+  if(e.target.checked){
+    showTip("security",()=>openPad("set1",ok=>{refreshSec();if(ok)toast("رمز پین فعال شد")}));
+  }else{
+    openPad("verify",ok=>{if(ok){lockCfg=null;saveLock();toast("رمز پین غیرفعال شد")}refreshSec()});
+  }
+};
+$("fpToggle").onchange=async e=>{
+  if(!e.target.checked){if(lockCfg){lockCfg.fp=null;saveLock()}refreshSec();toast("اثر انگشت غیرفعال شد");return}
+  if(!lockCfg||!fpOK){refreshSec();toast("اول رمز پین را فعال کن");return}
+  try{lockCfg.fp=await enrollFp();saveLock();toast("اثر انگشت فعال شد")}catch(err){lockCfg.fp=null;saveLock();toast("اثر انگشت فعال نشد")}
+  refreshSec();
+};
+let hiddenAt=0;
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){hiddenAt=Date.now();return}
+  if(lockCfg&&hiddenAt&&Date.now()-hiddenAt>60000&&!$("lockov").classList.contains("open"))openPad("unlock");
+});
+
+// ---------- start ----------
+load();renderSel();render();refreshSec();
+function startFlows(){
+  setTimeout(()=>{if(!guardProfile||!guardProfile.name||!guardProfile.phone||!guardProfile.call)openProfile(true);else showTip("welcome")},500);
+}
+if(lockCfg){pendingStart=startFlows;openPad("unlock")}else startFlows();
 if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
 </script>
 </body>
