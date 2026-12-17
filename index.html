@@ -2,330 +2,23 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<meta name="theme-color" content="#f60100">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1982FF">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>دفتر مالکین</title>
-<style>
-:root{
-  --bg:#eef1f4; --card:#ffffff; --ink:#14202c; --mute:#5d6b79; --line:#d9e0e6;
-  --brand:#f60100; --brand-ink:#ffffff; --accent:#f2b705; --danger:#b3261e; --plate-blue:#0b3d91;
-}
-@media (prefers-color-scheme: dark){
-  :root{ --bg:#0f1720; --card:#18232f; --ink:#e8eef4; --mute:#93a2b1; --line:#2a3846; --brand:#8a0000; --brand-ink:#e8eef4; }
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",system-ui,sans-serif;font-size:16px}
-button,input,select{font:inherit;color:inherit}
-header{position:sticky;top:0;z-index:5;background:var(--brand);color:var(--brand-ink);padding:10px 12px 12px}
-.top{display:flex;gap:8px;align-items:center}
-.logo{width:40px;height:40px;border-radius:10px;flex:none;display:block}
-.top select{flex:1;min-width:0;background:rgba(255,255,255,.12);color:var(--brand-ink);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:10px;font-weight:bold}
-.top select option{color:#000}
-.icon{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:var(--brand-ink);border-radius:10px;padding:10px 12px;cursor:pointer}
-.modes{display:flex;gap:6px;margin:10px 0 8px}
-.modes button{flex:1;padding:9px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:transparent;color:var(--brand-ink);cursor:pointer}
-.modes button.on{background:#fff;color:#c20000;border-color:#fff;font-weight:bold}
-.searchrow{display:flex;gap:6px}
-.searchrow input{flex:1;min-width:0;border-radius:12px;border:0;padding:13px;font-size:18px;background:#fff;color:#111}
-.allchk{display:flex;align-items:center;gap:6px;font-size:13px;margin-top:8px;opacity:.9}
-main{padding:12px 12px 100px}
-.count{color:var(--mute);font-size:13px;margin:2px 4px 10px}
-.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
-.item .name{font-size:18px;font-weight:bold;margin:10px 0 2px}
-.item .meta{color:var(--mute);font-size:14px}
-.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.btn{border:1px solid var(--line);background:transparent;border-radius:10px;padding:9px 14px;cursor:pointer;text-decoration:none;color:var(--ink);font-size:14px}
-.btn.call{background:#1b7f4b;border-color:#1b7f4b;color:#fff}
-.btn.del{color:var(--danger)}
-.empty{text-align:center;color:var(--mute);padding:40px 16px;line-height:2}
-/* Iranian plate */
-.plate{direction:ltr;display:inline-flex;align-items:stretch;height:46px;border:2.5px solid #111;border-radius:8px;background:#fff;color:#111;overflow:hidden;font-weight:bold}
-.plate .strip{width:20px;background:var(--plate-blue);display:flex;align-items:center;justify-content:center;color:#fff;font-size:8px;line-height:1.1;text-align:center}
-.plate .num{display:flex;align-items:center;gap:7px;padding:0 10px;font-size:25px;letter-spacing:1px}
-.plate .num .l{font-size:23px}
-.plate .city{border-left:2.5px solid #111;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 9px;min-width:46px}
-.plate .city small{font-size:9px;line-height:1}
-.plate .city b{font-size:22px;line-height:1.1}
-mark{background:var(--accent);color:#000;border-radius:3px;padding:0 1px}
-.fab{position:fixed;bottom:18px;left:18px;width:62px;height:62px;border-radius:50%;border:0;background:var(--brand);color:#fff;font-size:34px;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer}
-/* modal */
-.sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;z-index:20}
-.sheet.open{display:flex}
-.panel{background:var(--card);width:100%;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px 24px}
-.panel h2{margin:0 0 12px;font-size:19px}
-label{display:block;font-size:13px;color:var(--mute);margin:12px 0 5px}
-.field{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:17px}
-.plateinput{direction:ltr;display:flex;gap:6px;align-items:center;justify-content:center;margin-top:4px}
-.plateinput input,.plateinput select{text-align:center;padding:12px 4px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:20px;font-weight:bold}
-.plateinput .a{width:56px}.plateinput .b{width:70px}.plateinput .c{width:66px}.plateinput .d{width:60px}
-.plateinput .sep{font-weight:bold;color:var(--mute)}
-.hint{font-size:12px;color:var(--mute);text-align:center;margin-top:6px}
-.actions{display:flex;gap:10px;margin-top:20px}
-.actions button{flex:1;padding:14px;border-radius:12px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:16px}
-.actions .save{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);font-weight:bold}
-.listrow{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
-.listrow .n{flex:1}
-.tap{cursor:pointer;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.st{font-size:12px;font-weight:bold;padding:2px 9px;border-radius:20px}
-.st.in{background:#1b7f4b;color:#fff}
-.st.out{background:var(--line);color:var(--mute)}
-.vbtns{display:flex;gap:10px;margin:14px 0}
-.vbtns button{flex:1;padding:18px 8px;border-radius:14px;border:0;font-size:20px;font-weight:bold;cursor:pointer;color:#fff}
-.vbtns .vin{background:#1b7f4b}
-.vbtns .vout{background:#c0392b}
-.vbtns button:disabled{opacity:.3;cursor:default}
-.hist{margin-top:6px}
-.hrow{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
-.hrow span{color:var(--mute)}
-.renrow{display:flex;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-.renrow input{flex:1;min-width:0;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:16px}
-.sh{font-size:12px;font-weight:bold;padding:2px 9px;border-radius:20px}
-.sh-m{background:#ffe08a;color:#4a3500}
-.sh-e{background:#ffb787;color:#4a2000}
-.sh-n{background:#2c3e6b;color:#fff}
-.hrow2{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
-.hrow2 .l1{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:5px}
-.hrow2 .l1 .d{color:var(--mute);margin-inline-start:auto}
-.hrow2 .l2{font-size:15px}
-.pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px;line-height:1.9;margin-top:12px}
-.presets{display:flex;gap:6px;margin-top:6px}
-.presets button,.shiftday button{flex:1;padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:14px}
-.shiftday{display:flex;gap:6px;margin-top:8px}
-.row2{display:flex;gap:10px}.row2>div{flex:1}
-#reportView{position:fixed;inset:0;background:#fff;color:#000;z-index:60;overflow:auto;display:none}
-#reportView.open{display:block}
-#reportView .rtool{position:sticky;top:0;background:#f60100;display:flex;gap:8px;padding:10px}
-#reportView .rtool button{flex:1;padding:12px;border-radius:10px;border:0;font-size:16px;cursor:pointer}
-#reportView .rtool .go{background:#fff;color:#c20000;font-weight:bold}
-#reportView .rtool #rClose{background:rgba(255,255,255,.2);color:#fff}
-#reportBody{padding:14px;direction:rtl;font-size:13px}
-#reportBody h1{font-size:18px;margin:0 0 4px}
-#reportBody .sub{color:#333;line-height:1.9;margin-bottom:10px}
-#reportBody table{width:100%;border-collapse:collapse}
-#reportBody th,#reportBody td{border:1px solid #888;padding:5px 6px;text-align:right;vertical-align:top;font-size:12px}
-#reportBody th{background:#e6e9ee}
-@page{size:A4;margin:10mm}
-@media print{
-  body>*:not(#reportView){display:none!important}
-  #reportView{position:static;overflow:visible;display:block}
-  #reportView .rtool{display:none}
-  html,body{background:#fff!important}
-}
-.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;display:none;z-index:50}
-
-/* ===== glass theme ===== */
-:root{--hg1:#ff3b2f;--hg2:#f60100;--hg3:#c20000;--glass:rgba(255,255,255,.62);--glass-b:rgba(255,255,255,.75);--shadow:rgba(20,32,44,.10)}
-@media (prefers-color-scheme: dark){:root{--hg1:#b00000;--hg2:#8a0000;--hg3:#5e0000;--glass:rgba(255,255,255,.07);--glass-b:rgba(255,255,255,.16);--shadow:rgba(0,0,0,.35)}}
-body{background:linear-gradient(165deg,#ffe9e7 0%,#eef1f4 40%,#e4eaf2 100%) fixed;min-height:100vh}
-@media (prefers-color-scheme: dark){body{background:linear-gradient(165deg,#2a0e10 0%,#0f1720 45%,#0b121a 100%) fixed}}
-header{background:linear-gradient(135deg,var(--hg1) 0%,var(--hg2) 55%,var(--hg3) 100%);border-radius:0 0 24px 24px;box-shadow:0 8px 26px rgba(246,1,0,.35)}
-.item{background:var(--glass);border:1px solid var(--glass-b);border-radius:18px;box-shadow:0 8px 24px var(--shadow);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.panel{background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.7)}
-@media (prefers-color-scheme: dark){.panel{background:rgba(24,35,47,.88);border-color:rgba(255,255,255,.1)}}
-.sheet{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-.sheet.open{animation:fadeIn .2s ease}
-.sheet.open .panel{animation:slideUp .32s cubic-bezier(.2,.8,.2,1)}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes slideUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
-.searchrow input{box-shadow:0 8px 22px rgba(0,0,0,.18);transition:box-shadow .2s,transform .2s}
-.searchrow input:focus{outline:2px solid rgba(255,255,255,.9);box-shadow:0 10px 26px rgba(0,0,0,.28)}
-.field,.plateinput input,.plateinput select,.renrow input{transition:border-color .2s,box-shadow .2s}
-.field:focus,.plateinput input:focus,.plateinput select:focus,.renrow input:focus{outline:none;border-color:#f60100;box-shadow:0 0 0 3px rgba(246,1,0,.2)}
-
-/* glass buttons */
-.icon,.modes button,.presets button,.shiftday button,.btn,.actions button,.vbtns button,.fab{
-  position:relative;overflow:hidden;
-  transition:transform .14s cubic-bezier(.3,.7,.4,1),box-shadow .2s ease,background .2s ease,filter .2s;
-  -webkit-backdrop-filter:blur(10px) saturate(170%);backdrop-filter:blur(10px) saturate(170%);
-}
-.fab{position:fixed}
-.icon:active,.modes button:active,.presets button:active,.shiftday button:active,.btn:active,.actions button:active,.vbtns button:not(:disabled):active,.fab:active{transform:scale(.93)}
-.icon,.modes button{
-  background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.08));
-  border:1px solid rgba(255,255,255,.5);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 12px rgba(0,0,0,.18);
-}
-.modes button.on{
-  background:linear-gradient(180deg,#fff,#ffe6e4);color:#c20000;border-color:#fff;
-  box-shadow:inset 0 -2px 0 rgba(246,1,0,.12),0 6px 16px rgba(0,0,0,.2);
-}
-.btn,.presets button,.shiftday button,.actions button{
-  background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.45));
-  border:1px solid rgba(255,255,255,.8);color:var(--ink);
-  box-shadow:inset 0 1px 0 #fff,0 4px 12px var(--shadow);
-}
-@media (prefers-color-scheme: dark){
-  .btn,.presets button,.shiftday button,.actions button{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border-color:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 12px rgba(0,0,0,.35)}
-}
-.btn.del{color:var(--danger)}
-.btn.call,.actions .save,.vbtns .vin,.vbtns .vout,.fab{color:#fff;border:1px solid rgba(255,255,255,.35)}
-.btn.call,.vbtns .vin{background:linear-gradient(180deg,#34c277,#1b7f4b);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 16px rgba(27,127,75,.45)}
-.vbtns .vout{background:linear-gradient(180deg,#ee5a48,#c0392b);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 16px rgba(192,57,43,.45)}
-.actions .save,.fab{background:linear-gradient(180deg,#ff4a3d,#d40000);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 20px rgba(246,1,0,.45)}
-.fab{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px rgba(246,1,0,.55)}
-.btn.call::after,.actions .save::after,.vbtns .vin::after,.vbtns .vout::after,.fab::after,.modes button.on::after{
-  content:"";position:absolute;left:0;right:0;top:0;height:50%;pointer-events:none;
-  background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0));
-}
-.vbtns button:disabled{filter:grayscale(.7) brightness(.95);box-shadow:none}
-.tap{transition:transform .12s}
-.tap:active{transform:scale(.98)}
-.rp{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.35;transform:scale(0);animation:rp .6s ease-out forwards}
-@keyframes rp{to{transform:scale(1);opacity:0}}
-@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
-
-/* ===== v4: font, tips, support, camera ===== */
-@font-face{font-family:"Sheed";src:url("sheed-semibold.otf") format("opentype");font-weight:100 600;font-display:swap}
-@font-face{font-family:"Sheed";src:url("sheed-bold.otf") format("opentype");font-weight:700;font-display:swap}
-@font-face{font-family:"Sheed";src:url("sheed-black.otf") format("opentype");font-weight:800 900;font-display:swap}
-html,body,button,input,select{font-family:"Sheed",Tahoma,"Segoe UI",system-ui,sans-serif}
-h1,h2,h3,.item .name{font-weight:900}
-b,.btn,.st,.sh,.modes button,.actions button,.vbtns button{font-weight:700}
-.modes button{font-size:13.5px;padding:9px 2px}
-.searchrow{display:flex;gap:8px}
-.camBtn{flex:none;width:54px;border-radius:12px;border:1px solid rgba(255,255,255,.5);font-size:22px;cursor:pointer;color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.08));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 12px rgba(0,0,0,.18)}
-.camBtn{position:relative;overflow:hidden;transition:transform .14s}
-.camBtn:active{transform:scale(.93)}
-.st.unk{background:#f2b705;color:#3b2c00}
-.car{display:flex;align-items:center;gap:7px;font-size:13.5px;color:var(--mute);margin-top:5px}
-.dot{width:15px;height:15px;border-radius:50%;border:1px solid rgba(0,0,0,.3);display:inline-block;flex:none}
-.hintcard{text-align:center;padding:34px 18px;background:var(--glass);border:1px solid var(--glass-b);border-radius:20px;box-shadow:0 8px 24px var(--shadow)}
-.hintcard .big{font-size:44px}
-.hintcard b{font-size:18px;font-weight:900;display:block;margin:8px 0}
-.hintcard p{color:var(--mute);line-height:2.1;margin:0;font-size:14px}
-.ctime{margin-top:6px;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;background:var(--glass)}
-.ctime label.chk{display:flex;gap:8px;align-items:center;margin:0;color:var(--ink);font-size:14px}
-.ctime input[type=checkbox]{width:20px;height:20px;accent-color:#f60100}
-.actions.col{flex-wrap:wrap}.actions.col button{flex:1 1 40%}.actions.col .save{flex:1 1 100%}
-/* tips */
-.tipov{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(10,15,25,.55);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
-.tipov.open{display:flex;animation:fadeIn .25s ease}
-.tipcard{width:100%;max-width:380px;margin-top:40px;border-radius:28px;padding:0 22px 20px;background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.85);box-shadow:0 26px 70px rgba(0,0,0,.4);text-align:center;animation:pop .45s cubic-bezier(.2,1.25,.3,1)}
-@media (prefers-color-scheme: dark){.tipcard{background:rgba(24,35,47,.95);border-color:rgba(255,255,255,.12)}}
-.tipico{width:80px;height:80px;margin:-40px auto 12px;border-radius:26px;background:linear-gradient(135deg,#ff3b2f,#c20000);display:flex;align-items:center;justify-content:center;font-size:40px;box-shadow:0 14px 30px rgba(246,1,0,.5),inset 0 1px 0 rgba(255,255,255,.5)}
-.tipcard h3{font-size:21px;margin:6px 0 8px}
-.tipcard p{color:var(--mute);line-height:2.1;font-size:15px;margin:0}
-.dots{display:flex;gap:6px;justify-content:center;margin:16px 0 2px}
-.dots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:all .25s}
-.dots i.on{background:#f60100;width:24px;border-radius:6px}
-@keyframes pop{from{transform:scale(.8) translateY(26px);opacity:0}to{transform:none;opacity:1}}
-/* support */
-.supp{border:1px solid var(--line);border-radius:16px;padding:4px 14px;background:var(--glass)}
-.supp .r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
-.supp .r:last-child{border:0}
-.supp .k{color:var(--mute);font-size:13px}
-.supp a{color:var(--ink);text-decoration:none;font-weight:700;direction:ltr}
-.made{text-align:center;color:var(--mute);font-size:13px;margin-top:14px}
-.made b{color:#f60100;letter-spacing:.8px;font-weight:900}
-#reportBody th,#reportBody td{font-size:11px;padding:4px 5px}
-#reportBody h2{font-size:14px;margin:16px 0 6px}
-
-.statuscards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.statuscard{border:1px solid var(--line);border-radius:14px;padding:10px 6px;background:var(--card);text-align:center}
-.statuscard b,.statuscard strong{display:block}.statuscard strong{font-size:23px}
-.statuscard.active{outline:2px solid var(--accent)}
-.statuscard.in strong{color:#16834a}.statuscard.out strong{color:#2469bd}.statuscard.unk strong{color:#9a7023}
-.extra-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
-.extra-actions button{min-height:48px;border-radius:13px;border:1px solid var(--line);background:var(--card);font-weight:700}
-.photo-preview,.smallphoto{width:100%;max-height:180px;object-fit:cover;border-radius:12px;background:#eef1f5;margin:7px 0}
-.fzplate{display:flex;direction:ltr;align-items:stretch;width:100%;max-width:330px;height:92px;margin:10px auto;border:3px solid #252b34;border-radius:10px;overflow:hidden;background:#f8f8f8;color:#101820}
-.fzstrip{width:58px;background:#173c8a;color:white;display:flex;flex-direction:column;justify-content:space-around;align-items:center;font-size:9px;font-weight:800;text-align:center;padding:3px}
-.fzmain{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
-.fzmain span{display:flex;align-items:center;justify-content:center;border:1px solid #252b34;font-size:22px;font-weight:900}
-.guestitem{border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}
-
-/* ===== v6 ===== */
-.modes{gap:5px}
-.modes button{font-size:12.5px;line-height:1.35;padding:6px 3px;min-height:46px;display:flex;align-items:center;justify-content:center;text-align:center}
-.swbtn{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:12px;color:#fff;text-align:start;cursor:pointer;font-weight:800;font-size:15px;
-  background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.5);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 12px rgba(0,0,0,.18);transition:transform .14s}
-.swbtn:active{transform:scale(.97)}
-.swn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.swc{font-size:12px;opacity:.85;flex:none}
-.swar{font-size:13px;opacity:.9;flex:none}
-.sav{width:34px;height:34px;border-radius:10px;object-fit:cover;flex:none;display:grid;place-items:center;font-weight:900;background:rgba(255,255,255,.25);color:#fff}
-.sav.lg,.sav.hv{width:46px;height:46px;border-radius:13px;font-size:20px;background:var(--line);color:var(--ink)}
-.hero{display:flex;align-items:center;gap:10px;margin:6px 0 12px}
-.hero b{font-size:17px;font-weight:900}
-.hero small{margin-inline-start:auto;color:var(--mute);text-align:end}
-.swrow{width:100%;display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--glass);margin-bottom:8px;cursor:pointer;text-align:start;color:var(--ink)}
-.swrow.cur{border-color:#f60100;box-shadow:0 0 0 2px rgba(246,1,0,.15)}
-.swrow .swn{font-weight:800;font-size:16px}
-.swrow small{color:var(--mute);flex:none}
-.swrow b{color:#f60100;flex:none}
-.renrow .btn{padding:8px 10px;font-size:13px}
-.renrow.cur{background:rgba(246,1,0,.07);border-radius:12px;padding-inline:6px}
-.lavbtn{position:relative;flex:none;border:0;background:none;padding:0;cursor:pointer}
-.lavbtn::after{content:"📷";position:absolute;bottom:-5px;left:-5px;font-size:11px;background:#fff;border-radius:50%;padding:2px;box-shadow:0 1px 4px rgba(0,0,0,.3)}
-.chk2{display:flex;align-items:center;gap:10px;margin:0;padding:10px 4px;border-bottom:1px solid var(--line);color:var(--ink);font-size:15px}
-.chk2 input{width:20px;height:20px;accent-color:#f60100;flex:none}
-.chk2 span{flex:1}
-.chk2 small{color:var(--mute)}
-.chk2 .sav{background:var(--line);color:var(--ink)}
-/* security */
-.secbox{border:1px solid var(--line);border-radius:16px;padding:2px 14px;background:var(--glass)}
-.secrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
-.secrow:last-child{border:0}
-.secrow b{display:block;font-size:15px}
-.secrow small{color:var(--mute);font-size:12px;line-height:1.7}
-.sw{position:relative;display:inline-block;width:52px;height:30px;margin:0;flex:none}
-.sw input{opacity:0;width:0;height:0;position:absolute}
-.sw span{position:absolute;inset:0;background:#c9d1d9;border-radius:30px;transition:.2s;cursor:pointer}
-.sw span::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:.2s}
-.sw input:checked+span{background:linear-gradient(180deg,#34c277,#1b7f4b)}
-.sw input:checked+span::after{right:25px}
-.sw input:disabled+span{opacity:.45;cursor:default}
-/* lock screen */
-.lockov{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:18px;overflow:auto;color:#fff;
-  background:radial-gradient(120% 90% at 50% 0%,#ff3b2f 0%,#d40000 45%,#5e0000 100%)}
-.lockov.open{display:flex;animation:fadeIn .25s ease}
-.lockbox{width:100%;max-width:340px;text-align:center}
-.lockLogo{width:64px;height:64px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.35);margin-bottom:8px}
-.lockbox h2{margin:6px 0 4px;font-size:20px}
-.lockbox p{min-height:22px;margin:0 0 12px;font-size:13.5px;opacity:.9}
-.pdots{display:flex;justify-content:center;gap:16px;margin:4px 0 24px}
-.pdots i{width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,.85);transition:transform .15s,background .15s}
-.pdots i.f{background:#fff;transform:scale(1.15)}
-.pdots.shake{animation:shk .4s}
-@keyframes shk{20%{transform:translateX(-12px)}40%{transform:translateX(10px)}60%{transform:translateX(-8px)}80%{transform:translateX(6px)}}
-.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 18px;direction:ltr;justify-items:center;max-width:300px;margin:0 auto}
-.pad button{width:74px;height:74px;border-radius:50%;border:1px solid rgba(255,255,255,.45);color:#fff;font-size:30px;font-weight:700;cursor:pointer;padding:0;display:grid;place-items:center;
-  background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.55),rgba(255,255,255,.16) 55%,rgba(255,255,255,.06));
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -8px 16px rgba(0,0,0,.14),0 10px 22px rgba(0,0,0,.28);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .12s,background .12s}
-.pad button:active{transform:scale(.9);background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.8),rgba(255,255,255,.3) 60%,rgba(255,255,255,.12))}
-.pad .aux{background:transparent;border-color:transparent;box-shadow:none;font-size:26px;-webkit-backdrop-filter:none;backdrop-filter:none}
-.lockcancel{margin-top:20px;background:none;border:0;color:#fff;opacity:.9;font-size:15px;cursor:pointer;padding:10px 22px}
-@media (max-height:640px){.pad button{width:62px;height:62px;font-size:26px}.pad{gap:10px 16px}.pdots{margin-bottom:14px}}
-/* non-owner page */
-.gpage{position:fixed;inset:0;z-index:15;display:none;overflow:auto;background:linear-gradient(165deg,#ffe9e7 0%,#eef1f4 40%,#e4eaf2 100%)}
-@media (prefers-color-scheme: dark){.gpage{background:linear-gradient(165deg,#2a0e10 0%,#0f1720 45%,#0b121a 100%)}}
-.gpage.open{display:block;animation:fadeIn .2s ease}
-.gtitle{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
-.gtitle .t1{font-weight:900;font-size:16px}
-.gtitle .t2{font-size:12px;opacity:.92;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.gmodes{margin-bottom:10px}
-.gmodes button,.gmodes button.on{color:#000}
-.gmodes button{background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.66));border-color:rgba(255,255,255,.9);font-weight:700;font-size:15px}
-.gmodes button.on{background:#fff;font-weight:900;box-shadow:inset 0 -3px 0 var(--accent),0 6px 16px rgba(0,0,0,.2)}
-.gpage main{padding-bottom:110px}
-#gList .vbtns button{padding:12px 8px;font-size:17px}
-.gplate{display:inline-block;direction:ltr;padding:8px 14px;border:2.5px solid #111;border-radius:8px;background:#fff;color:#111;font-weight:800;font-size:20px}
-.gth{width:96px;height:72px;object-fit:cover;border-radius:10px}
-.rfoot{margin-top:22px;padding-top:10px;border-top:1px solid #888;text-align:center;font-size:12px;color:#222}
-</style>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
 <header>
   <div class="top">
     <img class="logo" src="icon-192.png" alt="">
     <button class="swbtn" id="swBtn" aria-label="تغییر مجموعه"></button>
-    <button class="icon" id="reportBtn" aria-label="گزارش PDF">📄</button>
-    <button class="icon" id="manageBtn" aria-label="مدیریت مجموعه‌ها">⚙</button>
+    <button class="icon" id="reportBtn" aria-label="گزارش PDF"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></button>
+    <button class="icon gearbtn" id="manageBtn" aria-label="تنظیمات"><span class="gw"><svg class="gear" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span></button>
   </div>
   <div class="modes">
     <button id="mPlate" class="on">جستجوی پلاک</button>
@@ -333,7 +26,7 @@ b,.btn,.st,.sh,.modes button,.actions button,.vbtns button{font-weight:700}
     <button id="mList">لیست مالکین</button>
     <button id="mGuest">ورود و خروج غیرمالکین</button>
   </div>
-  <div class="searchrow"><input id="q" inputmode="numeric" autocomplete="off" placeholder="مثلاً ۴۵"><button class="camBtn" id="camBtn" aria-label="پلاک‌خوان">📷</button><input type="file" id="camFile" accept="image/*" capture="environment" hidden></div>
+  <div class="searchrow"><input id="q" inputmode="numeric" autocomplete="off" placeholder="مثلاً ۴۵"><button class="camBtn" id="camBtn" aria-label="پلاک‌خوان"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg></button><input type="file" id="camFile" accept="image/*" capture="environment" hidden></div>
   <label class="allchk" style="color:inherit;margin:8px 0 0"><input type="checkbox" id="allLists"> جستجو در همه مجموعه‌ها</label>
 </header>
 <main>
@@ -346,7 +39,7 @@ b,.btn,.st,.sh,.modes button,.actions button,.vbtns button{font-weight:700}
   <div class="count" id="count"></div>
   <div id="results"></div>
 </main>
-<button class="fab" id="addBtn" aria-label="افزودن مالک">+</button>
+<button class="fab" id="addBtn" aria-label="افزودن مالک"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 
 <!-- add / edit -->
 <div class="sheet" id="sheetOwner"><div class="panel">
@@ -365,7 +58,7 @@ b,.btn,.st,.sh,.modes button,.actions button,.vbtns button{font-weight:700}
   </div>
   <div class="hint">دو رقم ‑ حرف ‑ سه رقم ‑ کد ایران</div></div>
 <div id="freePlate" style="display:none"><label>شماره پلاک منطقه آزاد</label><div class="row2"><input class="field" id="fzTop" placeholder="شماره ردیف بالا"><input class="field" id="fzSide" placeholder="کد سمت راست"></div><div class="row2"><input class="field" id="fzBottom" placeholder="شماره ردیف پایین"><input class="field" id="fzRegion" placeholder="نام منطقه آزاد"></div><div id="fzPreview"></div></div>
-<label>عکس خودرو (اختیاری)</label><input class="field" id="ownerPhotoFile" type="file" accept="image/*" capture="environment"><img id="ownerPhotoPreview" class="photo-preview" style="display:none">
+<label>عکس خودرو (اختیاری) — از دوربین یا گالری</label><div class="pick"><button type="button" id="ownerPhotoCamBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg> دوربین</button><button type="button" id="ownerPhotoGalBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg> گالری</button></div><input id="ownerPhotoCam" type="file" accept="image/*" capture="environment" hidden><input id="ownerPhotoFile" type="file" accept="image/*" hidden><img id="ownerPhotoPreview" class="photo-preview" style="display:none">
   <div class="row2">
     <div><label>نوع خودرو (اختیاری)</label><input class="field" id="fCar" placeholder="مثلاً پراید"></div>
     <div><label>رنگ خودرو</label><select class="field" id="fColor"></select></div>
@@ -388,44 +81,59 @@ b,.btn,.st,.sh,.modes button,.actions button,.vbtns button{font-weight:700}
 
 <!-- manage lists -->
 <div class="sheet" id="sheetLists"><div class="panel">
-  <h2>تنظیمات</h2>
-  <label>مجموعه‌ها (برای عوض کردن عکس، روی عکس بزن)</label>
-  <div id="listsBox"></div>
-  <input type="file" id="listPhotoFile" accept="image/*" hidden>
-  <label>مجموعه جدید</label>
-  <input class="field" id="newList" placeholder="مثلاً شهرک نارنجستان">
-  <div class="actions">
-    <button id="addList" class="save">ساخت مجموعه</button>
+  <h2><span class="sgear"><svg class="gear" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>تنظیمات</h2>
+
+  <div class="group">
+    <div class="g-title">مجموعه‌ها</div>
+    <label>برای عوض کردن عکس، روی عکس بزن</label>
+    <div id="listsBox"></div>
+    <input type="file" id="listPhotoFile" accept="image/*" hidden>
+    <label>مجموعه جدید</label>
+    <input class="field" id="newList" placeholder="مثلاً شهرک نارنجستان">
+    <div class="actions"><button id="addList" class="save">ساخت مجموعه</button></div>
   </div>
-  <label style="margin-top:22px">اشتراک مالکین</label>
-  <div class="actions" style="margin-top:6px">
-    <button id="shareBtn">اشتراک مالکین</button>
-    <button id="restoreBtn">بازیابی مالکین</button>
+
+  <div class="group">
+    <div class="g-title">اشتراک مالکین</div>
+    <div class="actions"><button id="shareBtn">اشتراک مالکین</button><button id="restoreBtn">بازیابی مالکین</button></div>
+    <div class="hint">هنگام اشتراک، خودت انتخاب می‌کنی فایل کجا ذخیره یا فرستاده شود.</div>
+    <input type="file" id="restoreFile" accept=".json,.txt,application/json,text/plain" hidden>
   </div>
-  <input type="file" id="restoreFile" accept=".json,.txt,application/json,text/plain" hidden>
-  <label style="margin-top:22px">پروفایل نگهبان</label>
-  <div class="actions" style="margin-top:6px"><button id="profileSettings">ویرایش پروفایل</button></div>
-  <label style="margin-top:22px">امنیت</label>
-  <div class="secbox">
-    <div class="secrow"><div><b>رمز پین</b><small>قفل ۴ رقمی برای ورود به برنامه</small></div><label class="sw"><input type="checkbox" id="pinToggle"><span></span></label></div>
-    <div class="secrow"><div><b>اثر انگشت</b><small id="fpNote">باز کردن سریع برنامه با اثر انگشت</small></div><label class="sw"><input type="checkbox" id="fpToggle"><span></span></label></div>
+
+  <div class="group">
+    <div class="g-title">پروفایل نگهبان</div>
+    <div class="actions"><button id="profileSettings">ویرایش پروفایل</button></div>
   </div>
-  <label style="margin-top:22px">ریست ورود و خروج</label>
-  <div class="actions" style="margin-top:6px">
-    <button id="resetAll" style="color:var(--danger)">ریست ورود و خروج همه مالکین این مجموعه</button>
+
+  <div class="group">
+    <div class="g-title">امنیت</div>
+    <div class="secbox">
+      <div class="secrow"><div><b>رمز پین</b><small>قفل ۴ رقمی برای ورود به برنامه</small></div><label class="sw"><input type="checkbox" id="pinToggle"><span></span></label></div>
+      <div class="secrow"><div><b>اثر انگشت</b><small id="fpNote">باز کردن سریع برنامه با اثر انگشت</small></div><label class="sw"><input type="checkbox" id="fpToggle"><span></span></label></div>
+    </div>
   </div>
-  <label style="margin-top:22px">پشتیبان‌گیری</label>
-  <div class="actions" style="margin-top:6px">
-    <button id="exportBtn">ذخیره پشتیبان</button>
-    <button id="importBtn">بازگردانی</button>
+
+  <div class="group">
+    <div class="g-title">پشتیبان‌گیری</div>
+    <div class="actions"><button id="exportBtn">ذخیره پشتیبان</button><button id="importBtn">بازگردانی</button></div>
+    <div class="hint">با «ذخیره پشتیبان» پنجره‌ای باز می‌شود تا محل ذخیره فایل را انتخاب کنی.</div>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
   </div>
-  <input type="file" id="importFile" accept=".json,application/json" hidden>
-  <label style="margin-top:22px">راهنما</label>
-  <div class="actions" style="margin-top:6px"><button id="tipReset">نمایش دوباره راهنمای برنامه</button></div>
-  <label style="margin-top:22px">پشتیبانی</label>
-  <div class="supp">
-    <div class="r"><span class="k">تلگرام پشتیبانی</span><a href="https://t.me/Ramzanipv" target="_blank" rel="noopener">@Ramzanipv</a></div>
-    <div class="r"><span class="k">شماره تماس</span><a href="tel:09028578767">۰۹۰۲۸۵۷۸۷۶۷</a></div>
+
+  <div class="group">
+    <div class="g-title">ریست ورود و خروج</div>
+    <div class="actions"><button id="resetAll" style="color:#FFB4BB">ریست ورود و خروج همه مالکین این مجموعه</button></div>
+  </div>
+
+  <div class="group">
+    <div class="g-title">راهنما</div>
+    <div class="actions"><button id="tipReset">نمایش دوباره راهنمای برنامه</button></div>
+  </div>
+
+  <div class="group">
+    <div class="g-title">پشتیبانی</div>
+    <a class="setrow" href="https://t.me/hertbom" target="_blank" rel="noopener noreferrer"><span class="sup-l">تلگرام پشتیبانی</span><span class="sup-v">@hertbom</span></a>
+    <a class="setrow" href="tel:09395971608"><span class="sup-l">شماره تماس</span><span class="sup-v">۰۹۳۹۵۹۷۱۶۰۸</span></a>
   </div>
   <div class="made">ساخته شده توسط استودیو <b>HERTBOM</b></div>
   <div class="actions"><button id="closeLists">بستن</button></div>
@@ -476,7 +184,7 @@ b,.btn,.st,.sh,.modes button,.actions button,.vbtns button{font-weight:700}
 </div></div>
 
 <div class="sheet" id="profileSheet"><div class="panel">
-<h2>پروفایل نگهبان</h2><div id="profileAvatarPreview" style="width:76px;height:76px;border-radius:50%;background:#e8edf5;display:grid;place-items:center;font-size:32px;margin:8px auto">🛡️</div><label>عکس پروفایل اختیاری</label><input class="field" id="profilePhotoFile" type="file" accept="image/*">
+<h2>پروفایل نگهبان</h2><div id="profileAvatarPreview" class="avprev">🛡️</div><label>عکس پروفایل اختیاری</label><input class="field" id="profilePhotoFile" type="file" accept="image/*">
 <div class="actions"><button data-avatar="🛡️">🛡️</button><button data-avatar="👮">👮</button><button data-avatar="🔰">🔰</button><button data-avatar="">بدون عکس</button></div>
 <label>نام و نام خانوادگی شناسنامه‌ای *</label><input class="field" id="guardName">
 <label>شماره تلفن *</label><input class="field" id="guardPhone" inputmode="tel">
@@ -502,7 +210,7 @@ b,.btn,.st,.sh,.modes button,.actions button,.vbtns button{font-weight:700}
 <div id="guestPage" class="gpage">
   <header>
     <div class="top">
-      <button class="icon" id="gBack" aria-label="بازگشت">بازگشت ›</button>
+      <button class="icon txt" id="gBack" aria-label="بازگشت">بازگشت ›</button>
       <div class="gtitle" id="gTitle"></div>
     </div>
     <div class="modes gmodes"><button id="gtVisitor" class="on">مهمان</button><button id="gtService">خدمات</button></div>
@@ -517,7 +225,7 @@ b,.btn,.st,.sh,.modes button,.actions button,.vbtns button{font-weight:700}
     <div class="count" id="gCount"></div>
     <div id="gList"></div>
   </main>
-  <button class="fab" id="gAdd" aria-label="ثبت خودرو">+</button>
+  <button class="fab" id="gAdd" aria-label="ثبت خودرو"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 </div>
 
 <!-- non-owner registration -->
@@ -541,9 +249,9 @@ b,.btn,.st,.sh,.modes button,.actions button,.vbtns button{font-weight:700}
   <div id="gServiceFields" style="display:none">
     <label>نوع خدمات</label><input class="field" id="gService">
     <label>شرح بار</label><input class="field" id="gCargo">
-    <label>عکس محموله (اختیاری)</label><input class="field" id="gCargoFile" type="file" accept="image/*" capture="environment">
+    <label>عکس محموله (اختیاری) — دوربین یا گالری</label><div class="pick"><button type="button" id="gCargoCamBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg> دوربین</button><button type="button" id="gCargoGalBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg> گالری</button></div><input id="gCargoCam" type="file" accept="image/*" capture="environment" hidden><input id="gCargoFile" type="file" accept="image/*" hidden>
   </div>
-  <label>عکس خودرو (اختیاری)</label><input class="field" id="gCarFile" type="file" accept="image/*" capture="environment">
+  <label>عکس خودرو (اختیاری) — دوربین یا گالری</label><div class="pick"><button type="button" id="gCarCamBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg> دوربین</button><button type="button" id="gCarGalBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg> گالری</button></div><input id="gCarCam" type="file" accept="image/*" capture="environment" hidden><input id="gCarFile" type="file" accept="image/*" hidden>
   <div class="ctime" style="margin-top:14px"><label class="chk"><input type="checkbox" id="gLogIn" checked> ثبت ورود همین حالا</label></div>
   <div class="actions"><button id="gCancel">انصراف</button><button class="save" id="gSave">ثبت مشخصات</button></div>
 </div></div>
@@ -754,7 +462,14 @@ $("p2").innerHTML=LETTERS.map(l=>`<option>${l}</option>`).join("");
 $("fColor").innerHTML='<option value="">انتخاب رنگ</option>'+Object.keys(COLORS).map(c=>`<option>${c}</option>`).join("");
 $("plateType").onchange=()=>{$("normalPlate").style.display=$("plateType").value==="normal"?"block":"none";$("freePlate").style.display=$("plateType").value==="free"?"block":"none"};
 function readImage(file,cb){if(!file)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),z=Math.min(1,1000/Math.max(im.width,im.height));c.width=Math.round(im.width*z);c.height=Math.round(im.height*z);c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.78))};im.src=r.result};r.readAsDataURL(file)}
-$("ownerPhotoFile").onchange=e=>readImage(e.target.files[0],d=>{ownerPhotoData=d;$("ownerPhotoPreview").src=d;$("ownerPhotoPreview").style.display="block"});
+// دوربین یا گالری — هر کدام را خواستی
+function wirePhoto(prefix,cb){
+  const cam=$(prefix+"Cam"),gal=$(prefix+"File");
+  $(prefix+"CamBtn").onclick=()=>cam.click();
+  $(prefix+"GalBtn").onclick=()=>gal.click();
+  [cam,gal].forEach(inp=>inp.onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)readImage(f,cb)});
+}
+wirePhoto("ownerPhoto",d=>{ownerPhotoData=d;$("ownerPhotoPreview").src=d;$("ownerPhotoPreview").style.display="block"});
 ["fzTop","fzSide","fzBottom","fzRegion"].forEach(k=>$(k).oninput=()=>{$("fzPreview").innerHTML=plateHTML({plateType:"free",fzTop:$("fzTop").value,fzSide:$("fzSide").value,fzBottom:$("fzBottom").value,fzRegion:$("fzRegion").value})});
 
 
@@ -811,7 +526,7 @@ $("swList").addEventListener("click",e=>{
 });
 
 // lists management
-$("manageBtn").onclick=()=>{renderListsBox();refreshSec();$("sheetLists").classList.add("open");setTimeout(()=>showTip("settings"),350)};
+$("manageBtn").onclick=()=>{const gb=$("manageBtn");gb.classList.remove("burst");void gb.offsetWidth;gb.classList.add("burst");renderListsBox();refreshSec();$("sheetLists").classList.add("open");setTimeout(()=>showTip("settings"),350)};
 $("closeLists").onclick=()=>$("sheetLists").classList.remove("open");
 let pickListId=null;
 $("listPhotoFile").onchange=e=>{
@@ -843,10 +558,9 @@ $("listsBox").addEventListener("click",e=>{
 
 // backup
 $("exportBtn").onclick=()=>{
-  const blob=new Blob([JSON.stringify({...db,guardProfile})],{type:"application/json"});
-  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
-  const d=new Date();a.download="malekin-backup-"+d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()+".json";
-  document.body.appendChild(a);a.click();a.remove();toast("فایل پشتیبان ذخیره شد");
+  const d=new Date();
+  const name="malekin-backup-"+d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()+".json";
+  saveFileAs(JSON.stringify({...db,guardProfile}),name,{title:"پشتیبان دفتر مالکین",text:"فایل پشتیبان دفتر مالکین. محل ذخیره را انتخاب کن."});
 };
 $("importBtn").onclick=()=>$("importFile").click();
 $("importFile").onchange=e=>{
@@ -1060,9 +774,9 @@ const TIPS={
   welcome:[
     {i:"👋",t:"خوش آمدی به دفتر مالکین",p:"این دفتر دیجیتال حراست توست. مالکین را ثبت کن، با پلاک یا اسم پیدایشان کن و ورود و خروجشان را بنویس. چند پیام کوتاه راهنما را ببین."},
     {i:"🔎",t:"جستجوی پلاک و اسم",p:"بالای صفحه «جستجوی پلاک» را انتخاب کن و فقط چند رقم بزن، مثلاً ۴۵. پلاک‌های نزدیک نشان داده می‌شوند. برای پیدا کردن با اسم، «جستجوی اسم» را بزن."},
-    {i:"📋",t:"لیست مالکین",p:"با دکمه «لیست مالکین» همه ثبت‌شده‌ها را یک‌جا می‌بینی. برای افزودن مالک جدید، دکمه قرمز + پایین صفحه را بزن."},
+    {i:"📋",t:"لیست مالکین",p:"با دکمه «لیست مالکین» همه ثبت‌شده‌ها را یک‌جا می‌بینی. برای افزودن مالک جدید، دکمه زرد + پایین صفحه را بزن."},
     {i:"🚗",t:"ورود و خروج غیرمالکین",p:"دکمه «ورود و خروج غیرمالکین» یک صفحه جدا باز می‌کند. مهمان‌ها و خودروهای خدماتی را آنجا ثبت کن؛ ثبتشان از مالکین کاملاً جداست."},
-    {i:"🏘️",t:"چند مجموعه",p:"اسم مجموعه را بالای صفحه بزن تا بین مجموعه‌ها جابه‌جا شوی، مثل عوض کردن حساب. مجموعه جدید را از ⚙ تنظیمات می‌سازی."},
+    {i:"🏘️",t:"چند مجموعه",p:"اسم مجموعه را بالای صفحه بزن تا بین مجموعه‌ها جابه‌جا شوی، مثل عوض کردن حساب. مجموعه جدید را از تنظیمات می‌سازی."},
     {i:"🚪",t:"ثبت ورود و خروج",p:"روی اسم هر مالک بزن تا ورود یا خروجش را با ساعت دقیق ثبت کنی. شیفت صبح، عصر یا شب هم خودکار نوشته می‌شود."},
     {i:"📄",t:"گزارش و پشتیبان",p:"با دکمه 📄 گزارش PDF شیفتت را بگیر، و با ⚙ از اطلاعات پشتیبان بگیر تا هیچ‌وقت از بین نروند. موفق باشی!"}
   ],
@@ -1281,12 +995,12 @@ $("gp3").addEventListener("input",()=>{if($("gp3").value.length===3)$("gp4").foc
 function gPlateToggle(){const f=$("gPlateType").value==="free";$("gNormalPlate").style.display=f?"none":"block";$("gFreePlate").style.display=f?"block":"none"}
 $("gPlateType").onchange=gPlateToggle;
 ["gfzTop","gfzSide","gfzBottom","gfzRegion"].forEach(k=>$(k).oninput=()=>{$("gfzPreview").innerHTML=plateHTML({plateType:"free",fzTop:$("gfzTop").value,fzSide:$("gfzSide").value,fzBottom:$("gfzBottom").value,fzRegion:$("gfzRegion").value})});
-$("gCarFile").onchange=e=>readImage(e.target.files[0],d=>guestCarPhoto=d);
-$("gCargoFile").onchange=e=>readImage(e.target.files[0],d=>guestCargoPhoto=d);
+wirePhoto("gCar",d=>{guestCarPhoto=d;toast("عکس خودرو انتخاب شد ✓")});
+wirePhoto("gCargo",d=>{guestCargoPhoto=d;toast("عکس محموله انتخاب شد ✓")});
 function openGuestForm(){
   ["gp1","gp3","gp4","gDest","gService","gCargo","gfzTop","gfzSide","gfzBottom","gfzRegion"].forEach(i=>$(i).value="");
   $("gp2").value="الف";$("gPlateType").value="normal";gPlateToggle();$("gfzPreview").innerHTML="";
-  guestCarPhoto="";guestCargoPhoto="";$("gCarFile").value="";$("gCargoFile").value="";$("gLogIn").checked=true;
+  guestCarPhoto="";guestCargoPhoto="";$("gLogIn").checked=true;
   const v=guestKind==="visitor";
   $("gFormTitle").textContent=v?"ثبت مهمان جدید":"ثبت خودروی خدماتی";
   $("gServiceFields").style.display=v?"none":"block";
@@ -1345,19 +1059,30 @@ $("shareBtn").onclick=()=>{
   setTimeout(()=>showTip("share"),300);
 };
 $("shareCancel").onclick=()=>$("sheetShare").classList.remove("open");
-async function sendFile(text,name){
-  const mk=type=>[new File([text],name,{type})];
-  const msg={title:"مالکین",text:"فایل مالکین. در برنامه «دفتر مالکین» از تنظیمات، «بازیابی مالکین» را بزن و این فایل را انتخاب کن."};
+// ذخیره فایل با انتخاب محل: پنجره «ذخیره در...» (کامپیوتر/کروم)، یا برگه اشتراک گوشی (ذخیره در فایل‌ها، تلگرام و ...)
+async function saveFileAs(text,name,msg){
+  msg=msg||{title:"مالکین",text:"فایل مالکین. در برنامه «دفتر مالکین» از تنظیمات، «بازیابی مالکین» را بزن و این فایل را انتخاب کن."};
+  if(window.showSaveFilePicker){
+    try{
+      const h=await window.showSaveFilePicker({suggestedName:name,types:[{description:"فایل مالکین (JSON)",accept:{"application/json":[".json"]}}]});
+      const w=await h.createWritable();await w.write(text);await w.close();
+      toast("فایل در محل انتخابی ذخیره شد ✓");return true;
+    }catch(err){if(err&&err.name==="AbortError")return false}
+  }
   try{
     for(const t of ["application/json","text/plain"]){
-      const files=mk(t);
-      if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files,...msg});toast("فایل آماده ارسال شد");return}
+      const files=[new File([text],name,{type:t})];
+      if(navigator.canShare&&navigator.canShare({files})){
+        await navigator.share({files,...msg});
+        toast("محل ذخیره یا ارسال را انتخاب کردی ✓");return true;
+      }
     }
-  }catch(err){if(err&&err.name==="AbortError")return}
+  }catch(err){if(err&&err.name==="AbortError")return false}
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"application/json"}));a.download=name;
   document.body.appendChild(a);a.click();a.remove();
-  toast("فایل ذخیره شد؛ از فایل‌های گوشی برای دوستت بفرست");
+  toast("فایل در پوشه دانلودهای گوشی ذخیره شد");return true;
 }
+function sendFile(text,name){return saveFileAs(text,name)}
 $("shareGo").onclick=()=>{
   const ids=[...document.querySelectorAll("[data-sh]:checked")].map(x=>x.dataset.sh);
   if(!ids.length){toast("حداقل یک مجموعه را انتخاب کن");return}
